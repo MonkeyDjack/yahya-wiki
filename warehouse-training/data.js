@@ -30,20 +30,17 @@ window.WH = (function () {
     return { key: "mag", label: "Магазин" };
   }
 
-  // A few known packaging facts (the DOCX "Фасовка" column is filled by Эмиль;
-  // these are the canonical examples used in training).
-  const PACK = {
-    // paper cups & lids come in sleeves / boxes
-    "стакан": { unitPack: "рукав", per: 27, write: "1 рукав", hint: "Бумажные стаканы идут рукавом по 27 шт." },
-    "крышка": { unitPack: "рукав", per: 50, write: "1 рукав", hint: "Крышки идут рукавом." },
-    "пакет":  { unitPack: "пачка", per: 100, write: "1 пачка", hint: "Пакеты — пачкой." },
-  };
+  // Фасовки и единицы 1С больше не угадываются по слову в названии (раньше все стаканы
+  // считались «рукав = 27», а крышки «рукав = 50» — неверно для 250 мл и бумажных крышек).
+  // Единый источник — count-data.js (window.WH_COUNT), его же берёт «Как считать в 1С».
+  // packaging(it) отдаёт позицию оттуда: { unit, packs: [{ n, per }], ... } или null.
   function packaging(it) {
-    const name = (it.exact || it.draft || "").toLowerCase();
-    if (it.part === "upakovka" || it.part === "hoz") {
-      for (const k in PACK) if (name.includes(k)) return PACK[k];
-    }
-    return null;
+    return window.WH_COUNT ? window.WH_COUNT.byCatalog(it) : null;
+  }
+  // в catalog.json в «unit» местами склеен комментарий («штСливки заказываете…») — берём только единицу
+  function cleanUnit(u) {
+    const m = String(u || "").trim().match(/^(шт|кг|л|пачка|упак|коробка|м)(?![а-яё])/i);
+    return m ? m[1] : (u || "шт");
   }
 
   function enrich(raw) {
@@ -55,7 +52,7 @@ window.WH = (function () {
         title: (it.exact || it.draft || "").trim(),
         rec,
         pack,
-        unitLabel: it.unit || "шт",
+        unitLabel: pack ? pack.unit : cleanUnit(it.unit),
       };
     });
   }

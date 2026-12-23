@@ -1241,17 +1241,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
   <div id="posInner" hidden>
     <div class="page-header">
       <h2>Обучение POS</h2>
-      <p>Работа в кассовой системе ЯРОС: открытие и закрытие смены, заявки на склад ХОЗ.</p>
+      <p>Работа в кассовой системе ЯРОС: открытие и закрытие смены, заявки на склад ХОЗ и как считать в 1С.</p>
     </div>
     <div class="scripts-subnav" id="posSubnav" role="group" aria-label="Раздел">
       <button class="subnav-btn active" data-pos="shift" aria-pressed="true"><span class="tab-icon" aria-hidden="true">🧾</span> Смена на кассе</button>
-      <button class="subnav-btn" data-pos="warehouse" aria-pressed="false"><span class="tab-icon" aria-hidden="true">📦</span> Заявки на склад ХОЗ</button>
+      <button class="subnav-btn" data-pos="warehouse" aria-pressed="false"><span class="tab-icon" aria-hidden="true">📦</span> Склад ХОЗ: заявки и подсчёт</button>
     </div>
     <div id="posShift" class="pos-section active"></div>
     <div id="posWarehouse" class="pos-section">
       <iframe id="warehouseFrame"
-              data-src="./warehouse-training/index.html"
-              title="Заявки на склад ХОЗ"
+              data-src="./warehouse-training/index.html?v=20261224"
+              title="Склад ХОЗ: заявки и как считать в 1С"
               style="width:100%;border:0;display:block;background:var(--bg-page);"></iframe>
     </div>
   </div>

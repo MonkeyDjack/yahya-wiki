@@ -85,7 +85,7 @@ function Tile({ it, onOpen }) {
           display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{it.title}</span>
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: "auto", flexWrap: "wrap" }}>
           <RegBadge reg={reg} small />
-          <span style={{ fontSize: 11, color: "var(--cream-mute)" }}>{it.unitLabel}{it.pack ? " · " + it.pack.unitPack : ""}</span>
+          <span style={{ fontSize: 11, color: "var(--cream-mute)" }}>{it.unitLabel}{it.pack && it.pack.packs.length ? " · " + it.pack.packs[0].n[0] + " = " + window.WH_COUNT.fmt(it.pack.packs[0].per) : ""}</span>
         </div>
       </div>
     </button>

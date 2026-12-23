@@ -47,6 +47,8 @@ function Guide({ onTab, onPart, wide }) {
       img: "step-7.png", title: "Количество, проверка, ОК",
       body: "Впиши «Количество» числом. В «Комментарий» — единицу или фасовку по позиции: шт, кг, л, «1 рукав», «1 пачка» (смотри карточку товара). Сверь Отправителя/Получателя и нажми «ОК» / «Записать».",
       example: true,
+      tip: { kind: "warn", text: "Упаковками можно писать только в заявке на склад — там Эмиль переведёт. В перемещении, возврате, списании и контрольной пиши в единицах 1С: штуки, килограммы, литры." },
+      cta: { label: "Как считать в 1С", to: "count", icon: "calculator" },
       done: true,
     },
   ];
@@ -183,7 +185,7 @@ function Guide({ onTab, onPart, wide }) {
               background: "var(--choc-700)", border: "1px solid var(--line-strong)", borderRadius: 13,
               padding: "13px 15px", cursor: "pointer", color: "var(--cream)", fontSize: 14, fontWeight: 600,
             }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 9 }}><Icon name="boxes" size={18} color="var(--gold)" />{s.cta.label}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 9 }}><Icon name={s.cta.icon || "boxes"} size={18} color="var(--gold)" />{s.cta.label}</span>
               <Icon name="arrow-right" size={18} color="var(--gold)" />
             </button>
           )}

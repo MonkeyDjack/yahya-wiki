@@ -7,6 +7,7 @@ function App() {
   });
   const [part, setPart] = React.useState("posuda");
   const [sheet, setSheet] = React.useState(null);
+  const [countPick, setCountPick] = React.useState(null);
   const isDesktop = window.useIsDesktop();
 
   React.useEffect(() => { window.WH.load().then(setItems).catch((e) => { console.error(e); setItems([]); }); }, []);
@@ -14,6 +15,9 @@ function App() {
 
   const goTab = (t) => { setSheet(null); setTab(t); };
   const openPart = (p) => { setPart(p); setSheet(null); setTab("catalog"); };
+  // из карточки товара — сразу в калькулятор «Как считать в 1С» для этой позиции
+  const openCount = (it) => { setSheet(null); setCountPick(it); setTab("count"); };
+  const countEl = (wide) => <Count wide={wide} onTab={goTab} pick={countPick} onPicked={() => setCountPick(null)} />;
 
   if (!items) {
     return (
@@ -25,7 +29,7 @@ function App() {
     );
   }
 
-  const showNav = tab === "home" || tab === "catalog" || tab === "search";
+  const showNav = tab === "home" || tab === "catalog" || tab === "search" || tab === "count";
 
   if (isDesktop) {
     return (
@@ -40,8 +44,9 @@ function App() {
           {tab === "guide" && <Guide wide onTab={goTab} onPart={openPart} />}
           {tab === "catalog" && <Catalog items={items} wide initialPart={part} onOpen={setSheet} onTab={goTab} />}
           {tab === "search" && <Search items={items} wide onOpen={setSheet} onTab={goTab} />}
+          {tab === "count" && countEl(true)}
         </main>
-        {sheet && <ProductSheet it={sheet} desktop onClose={() => setSheet(null)} />}
+        {sheet && <ProductSheet it={sheet} desktop onClose={() => setSheet(null)} onCount={openCount} />}
       </div>
     );
   }
@@ -56,9 +61,10 @@ function App() {
       {tab === "guide" && <Guide onTab={goTab} onPart={openPart} />}
       {tab === "catalog" && <Catalog items={items} initialPart={part} onOpen={setSheet} onTab={goTab} />}
       {tab === "search" && <Search items={items} onOpen={setSheet} onTab={goTab} />}
+      {tab === "count" && countEl(false)}
 
       {showNav && <BottomNav tab={tab} onTab={goTab} />}
-      {sheet && <ProductSheet it={sheet} onClose={() => setSheet(null)} />}
+      {sheet && <ProductSheet it={sheet} onClose={() => setSheet(null)} onCount={openCount} />}
     </div>
   );
 }

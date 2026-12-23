@@ -1,5 +1,5 @@
 // Product sheet — the core "how to order" screen, slides up over the app.
-function ProductSheet({ it, onClose, desktop }) {
+function ProductSheet({ it, onClose, desktop, onCount }) {
   const [copied, setCopied] = React.useState(false);
   const mounted = React.useRef(false);
   const [show, setShow] = React.useState(false);
@@ -15,6 +15,8 @@ function ProductSheet({ it, onClose, desktop }) {
   const close = () => { setShow(false); setTimeout(onClose, 240); };
 
   const reg = window.WH.regInfo(it);
+  const C = window.WH_COUNT;
+  const packs = (it.pack && it.pack.packs) || [];
   const flagInfo = it.flag === "add"
     ? { c: "var(--add)", bg: "rgba(224,138,106,0.14)", icon: "plus-circle", t: "Нет в базе — нужно добавить" }
     : it.flag === "check"
@@ -102,24 +104,38 @@ function ProductSheet({ it, onClose, desktop }) {
             {/* How to order */}
             <div style={{ marginTop: 20, fontSize: 13, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--gold)", marginBottom: 10 }}>Как заказывать</div>
             <div style={{ display: "grid", gap: 9 }}>
-              <FieldRow icon="ruler" label="Единица измерения" value={it.unitLabel} />
-              {it.pack ? (
-                <React.Fragment>
-                  <FieldRow icon="boxes" label="Фасовка" value={it.pack.unitPack + " = " + it.pack.per + " шт"} />
-                  <FieldRow icon="pencil" label="В заявке писать" value={"«" + it.pack.write + "»"} accent />
-                </React.Fragment>
+              <FieldRow icon="ruler" label="Единица в 1С" value={it.unitLabel} />
+              {packs.map((p, i) => (
+                <FieldRow key={i} icon="boxes" label="Фасовка" value={"1 " + p.n[0] + " = " + C.fmt(p.per) + " " + it.unitLabel} />
+              ))}
+              {packs.length ? (
+                <FieldRow icon="pencil" label="В заявке на склад" value={"1 " + packs[0].n[0]} accent />
               ) : (
-                <React.Fragment>
-                  <FieldRow icon="hash" label="Заказ" value="Штучно" />
-                  <FieldRow icon="pencil" label="В заявке писать" value="Количество, напр. «5»" />
-                </React.Fragment>
+                <FieldRow icon="pencil" label="В заявке на склад" value={"Количество, напр. «5»"} />
               )}
             </div>
+            {packs.length > 0 && (
+              <div style={{ fontSize: 12, color: "var(--cream-mute)", marginTop: 7, lineHeight: 1.45 }}>
+                В заявке: «Количество» — сколько {packs[0].n[2]}, «Комментарий» — слово «{packs[0].n[0]}». Эмиль переведёт.
+              </div>
+            )}
 
             {it.pack && (
-              <div style={{ marginTop: 12, display: "flex", gap: 9, background: "rgba(210,168,98,0.1)", border: "1px solid rgba(210,168,98,0.26)", borderRadius: 12, padding: "11px 13px" }}>
-                <Icon name="info" size={17} color="var(--gold)" />
-                <span style={{ fontSize: 13, color: "var(--cream-dim)", lineHeight: 1.45 }}>{it.pack.hint}</span>
+              <div style={{ marginTop: 14, borderRadius: 13, padding: "12px 13px", background: "rgba(224,138,106,0.12)", border: "1px solid rgba(224,138,106,0.34)" }}>
+                <div style={{ display: "flex", gap: 9 }}>
+                  <Icon name="alert-triangle" size={17} color="var(--add)" style={{ marginTop: 1 }} />
+                  <span style={{ fontSize: 13, color: "var(--cream-dim)", lineHeight: 1.45 }}>
+                    Перемещение, возврат, списание, контрольная — только в единицах 1С ({it.unitLabel}).
+                    {packs.length ? " Например, 2 " + C.plural(2, packs[0].n) + " = " + C.fmt(2 * packs[0].per) + " " + it.unitLabel + "." : ""}
+                  </span>
+                </div>
+                {onCount && (
+                  <button onClick={() => onCount(it)} style={{ marginTop: 11, width: "100%", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
+                    background: "var(--choc-600)", color: "var(--cream)", border: "1px solid var(--line-strong)", borderRadius: 11, padding: "11px",
+                    fontWeight: 700, fontSize: 13, letterSpacing: ".04em", cursor: "pointer", fontFamily: "var(--font-sans)" }}>
+                    <Icon name="calculator" size={16} color="var(--gold)" />Посчитать для 1С
+                  </button>
+                )}
               </div>
             )}
           </div>

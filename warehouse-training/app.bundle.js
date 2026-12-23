@@ -1,4 +1,4 @@
-// СОБРАНО build.sh из *.jsx (2026-10-05). Не править руками — правьте .jsx и пересоберите.
+// СОБРАНО build.sh из *.jsx (2026-12-23). Не править руками — правьте .jsx и пересоберите.
 // ---- ui.jsx ----
 function Icon({ name, size = 20, color, strokeWidth = 2, style }) {
   const ref = React.useRef(null);
@@ -135,6 +135,7 @@ function BottomNav({ tab, onTab }) {
   const items = [
     { key: "home", label: "\u0413\u043B\u0430\u0432\u043D\u0430\u044F", icon: "house" },
     { key: "guide", label: "\u0417\u0430\u044F\u0432\u043A\u0430", icon: "list-checks" },
+    { key: "count", label: "\u0421\u0447\u0438\u0442\u0430\u0442\u044C", icon: "calculator" },
     { key: "catalog", label: "\u0421\u043A\u043B\u0430\u0434", icon: "boxes" },
     { key: "search", label: "\u041F\u043E\u0438\u0441\u043A", icon: "search" }
   ];
@@ -149,7 +150,7 @@ function BottomNav({ tab, onTab }) {
     WebkitBackdropFilter: "blur(14px)",
     borderTop: "1px solid var(--line)",
     display: "grid",
-    gridTemplateColumns: "repeat(4,1fr)",
+    gridTemplateColumns: "repeat(5,1fr)",
     padding: "8px 6px calc(8px + env(safe-area-inset-bottom))"
   } }, items.map((it) => {
     const on = tab === it.key;
@@ -180,6 +181,7 @@ function Sidebar({ tab, onTab }) {
   const items = [
     { key: "home", label: "\u0413\u043B\u0430\u0432\u043D\u0430\u044F", icon: "house" },
     { key: "guide", label: "\u041A\u0430\u043A \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443", icon: "list-checks" },
+    { key: "count", label: "\u041A\u0430\u043A \u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0432 1\u0421", icon: "calculator" },
     { key: "catalog", label: "\u0427\u0442\u043E \u0435\u0441\u0442\u044C \u043D\u0430 \u0441\u043A\u043B\u0430\u0434\u0435", icon: "boxes" },
     { key: "search", label: "\u041F\u043E\u0438\u0441\u043A", icon: "search" }
   ];
@@ -241,7 +243,7 @@ function Home({ items, onTab, onPart, onSearch, wide }) {
     upakovka: ["#cf9f6a", "rgba(207,159,106,0.14)"],
     oborud: ["#bdb0a0", "rgba(189,176,160,0.14)"]
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "fade-in", style: wide ? { maxWidth: 1060, margin: "0 auto", padding: "14px 10px 0" } : null }, /* @__PURE__ */ React.createElement("div", { style: { padding: "26px 20px 18px", borderRadius: wide ? 22 : 0, background: "linear-gradient(180deg, #36230f, var(--app-bg))" } }, /* @__PURE__ */ React.createElement("img", { src: "./assets/logos/yahya-logo-gold.png", alt: "YAHYA", style: { height: 34, display: "block", marginBottom: 22 } }), /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { marginBottom: 10 } }, "\u0421\u043A\u043B\u0430\u0434 \u0418\u0431\u0440\u0430\u0438\u043C\u043E\u0432\u0430 \xB7 \u0425\u041E\u0417"), /* @__PURE__ */ React.createElement("h1", { className: "h-screen", style: { fontSize: wide ? 34 : 27, lineHeight: 1.12 } }, "\u0417\u0430\u044F\u0432\u043A\u0438 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434 \u0425\u041E\u0417"), /* @__PURE__ */ React.createElement("p", { style: { color: "var(--cream-dim)", fontSize: 14.5, margin: "12px 0 0", maxWidth: 320 } }, "\u041D\u0430\u0443\u0447\u0438\u0441\u044C \u0437\u0430\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E \u0437\u0430 5 \u043C\u0438\u043D\u0443\u0442 \u2014 \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u043D\u0430 \u0441\u043A\u043B\u0430\u0434\u0435 \u0438 \u043A\u0430\u043A \u044D\u0442\u043E \u0437\u0430\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C."), /* @__PURE__ */ React.createElement("button", { onClick: onSearch, style: {
+  return /* @__PURE__ */ React.createElement("div", { className: "fade-in", style: wide ? { maxWidth: 1060, margin: "0 auto", padding: "14px 10px 0" } : null }, /* @__PURE__ */ React.createElement("div", { style: { padding: "26px 20px 18px", borderRadius: wide ? 22 : 0, background: "linear-gradient(180deg, #36230f, var(--app-bg))" } }, /* @__PURE__ */ React.createElement("img", { src: "./assets/logos/yahya-logo-gold.png", alt: "YAHYA", style: { height: 34, display: "block", marginBottom: 22 } }), /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { marginBottom: 10 } }, "\u0421\u043A\u043B\u0430\u0434 \u0418\u0431\u0440\u0430\u0438\u043C\u043E\u0432\u0430 \xB7 \u0425\u041E\u0417"), /* @__PURE__ */ React.createElement("h1", { className: "h-screen", style: { fontSize: wide ? 34 : 27, lineHeight: 1.12 } }, "\u0417\u0430\u044F\u0432\u043A\u0438 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434 \u0425\u041E\u0417"), /* @__PURE__ */ React.createElement("p", { style: { color: "var(--cream-dim)", fontSize: 14.5, margin: "12px 0 0", maxWidth: 320 } }, "\u041A\u0430\u043A \u0437\u0430\u043A\u0430\u0437\u0430\u0442\u044C \u043D\u0430 \u0441\u043A\u043B\u0430\u0434\u0435 \u0438 \u043A\u0430\u043A \u043F\u043E\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0434\u043B\u044F 1\u0421: \u0440\u0443\u043A\u0430\u0432\u0430, \u0431\u043B\u043E\u043A\u0438 \u0438 \u043F\u0430\u0447\u043A\u0438."), /* @__PURE__ */ React.createElement("button", { onClick: onSearch, style: {
     marginTop: 18,
     width: "100%",
     display: "flex",
@@ -260,9 +262,18 @@ function Home({ items, onTab, onPart, onSearch, wide }) {
     {
       icon: "list-checks",
       title: "\u041A\u0430\u043A \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443",
-      desc: "\u041F\u043E\u0448\u0430\u0433\u043E\u0432\u044B\u0439 \u0433\u0430\u0439\u0434 \u0432 1\u0421 \u2014 6 \u043F\u0440\u043E\u0441\u0442\u044B\u0445 \u0448\u0430\u0433\u043E\u0432",
+      desc: "\u041F\u043E\u0448\u0430\u0433\u043E\u0432\u044B\u0439 \u0433\u0430\u0439\u0434 \u0432 1\u0421 \u2014 7 \u043F\u0440\u043E\u0441\u0442\u044B\u0445 \u0448\u0430\u0433\u043E\u0432",
       tone: "gold",
       onClick: () => onTab("guide")
+    }
+  ), /* @__PURE__ */ React.createElement(
+    BigEntry,
+    {
+      icon: "calculator",
+      title: "\u041A\u0430\u043A \u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0432 1\u0421",
+      desc: "\u041F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435, \u0432\u043E\u0437\u0432\u0440\u0430\u0442, \u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435, \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u0430\u044F: \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u0438\u0441\u0430\u0442\u044C",
+      tone: "gold",
+      onClick: () => onTab("count")
     }
   ), /* @__PURE__ */ React.createElement(
     BigEntry,
@@ -390,6 +401,8 @@ function Guide({ onTab, onPart, wide }) {
       title: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E, \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430, \u041E\u041A",
       body: "\u0412\u043F\u0438\u0448\u0438 \xAB\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\xBB \u0447\u0438\u0441\u043B\u043E\u043C. \u0412 \xAB\u041A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0439\xBB \u2014 \u0435\u0434\u0438\u043D\u0438\u0446\u0443 \u0438\u043B\u0438 \u0444\u0430\u0441\u043E\u0432\u043A\u0443 \u043F\u043E \u043F\u043E\u0437\u0438\u0446\u0438\u0438: \u0448\u0442, \u043A\u0433, \u043B, \xAB1 \u0440\u0443\u043A\u0430\u0432\xBB, \xAB1 \u043F\u0430\u0447\u043A\u0430\xBB (\u0441\u043C\u043E\u0442\u0440\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0442\u043E\u0432\u0430\u0440\u0430). \u0421\u0432\u0435\u0440\u044C \u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0435\u043B\u044F/\u041F\u043E\u043B\u0443\u0447\u0430\u0442\u0435\u043B\u044F \u0438 \u043D\u0430\u0436\u043C\u0438 \xAB\u041E\u041A\xBB / \xAB\u0417\u0430\u043F\u0438\u0441\u0430\u0442\u044C\xBB.",
       example: true,
+      tip: { kind: "warn", text: "\u0423\u043F\u0430\u043A\u043E\u0432\u043A\u0430\u043C\u0438 \u043C\u043E\u0436\u043D\u043E \u043F\u0438\u0441\u0430\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u0437\u0430\u044F\u0432\u043A\u0435 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434 \u2014 \u0442\u0430\u043C \u042D\u043C\u0438\u043B\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0434\u0451\u0442. \u0412 \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0438, \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0435, \u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0438 \u0438 \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u043E\u0439 \u043F\u0438\u0448\u0438 \u0432 \u0435\u0434\u0438\u043D\u0438\u0446\u0430\u0445 1\u0421: \u0448\u0442\u0443\u043A\u0438, \u043A\u0438\u043B\u043E\u0433\u0440\u0430\u043C\u043C\u044B, \u043B\u0438\u0442\u0440\u044B." },
+      cta: { label: "\u041A\u0430\u043A \u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0432 1\u0421", to: "count", icon: "calculator" },
       done: true
     }
   ];
@@ -484,7 +497,7 @@ function Guide({ onTab, onPart, wide }) {
     color: "var(--cream)",
     fontSize: 14,
     fontWeight: 600
-  } }, /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", alignItems: "center", gap: 9 } }, /* @__PURE__ */ React.createElement(Icon, { name: "boxes", size: 18, color: "var(--gold)" }), s.cta.label), /* @__PURE__ */ React.createElement(Icon, { name: "arrow-right", size: 18, color: "var(--gold)" })), s.done && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18, textAlign: "center", padding: "10px 0 4px" } }, /* @__PURE__ */ React.createElement("div", { style: {
+  } }, /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", alignItems: "center", gap: 9 } }, /* @__PURE__ */ React.createElement(Icon, { name: s.cta.icon || "boxes", size: 18, color: "var(--gold)" }), s.cta.label), /* @__PURE__ */ React.createElement(Icon, { name: "arrow-right", size: 18, color: "var(--gold)" })), s.done && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18, textAlign: "center", padding: "10px 0 4px" } }, /* @__PURE__ */ React.createElement("div", { style: {
     width: 64,
     height: 64,
     borderRadius: 999,
@@ -595,11 +608,11 @@ function Tile({ it, onOpen }) {
     WebkitLineClamp: 2,
     WebkitBoxOrient: "vertical",
     overflow: "hidden"
-  } }, it.title), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6, marginTop: "auto", flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement(RegBadge, { reg, small: true }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 11, color: "var(--cream-mute)" } }, it.unitLabel, it.pack ? " \xB7 " + it.pack.unitPack : ""))));
+  } }, it.title), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6, marginTop: "auto", flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement(RegBadge, { reg, small: true }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 11, color: "var(--cream-mute)" } }, it.unitLabel, it.pack && it.pack.packs.length ? " \xB7 " + it.pack.packs[0].n[0] + " = " + window.WH_COUNT.fmt(it.pack.packs[0].per) : ""))));
 }
 window.Catalog = Catalog;
 // ---- ProductSheet.jsx ----
-function ProductSheet({ it, onClose, desktop }) {
+function ProductSheet({ it, onClose, desktop, onCount }) {
   const [copied, setCopied] = React.useState(false);
   const mounted = React.useRef(false);
   const [show, setShow] = React.useState(false);
@@ -622,6 +635,8 @@ function ProductSheet({ it, onClose, desktop }) {
     setTimeout(onClose, 240);
   };
   const reg = window.WH.regInfo(it);
+  const C = window.WH_COUNT;
+  const packs = it.pack && it.pack.packs || [];
   const flagInfo = it.flag === "add" ? { c: "var(--add)", bg: "rgba(224,138,106,0.14)", icon: "plus-circle", t: "\u041D\u0435\u0442 \u0432 \u0431\u0430\u0437\u0435 \u2014 \u043D\u0443\u0436\u043D\u043E \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C" } : it.flag === "check" ? { c: "var(--warn)", bg: "rgba(224,177,90,0.14)", icon: "alert-triangle", t: "\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u0432\u0430\u0440\u0438\u0430\u043D\u0442 \u0432 \u0431\u0430\u0437\u0435" } : null;
   const panelStyle = desktop ? {
     position: "absolute",
@@ -695,7 +710,24 @@ function ProductSheet({ it, onClose, desktop }) {
       textTransform: "uppercase",
       cursor: "pointer",
       transition: "background .2s ease"
-    } }, /* @__PURE__ */ React.createElement(Icon, { name: copied ? "check" : "copy", size: 16 }), copied ? "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E" : "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435")), flagInfo && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12, display: "flex", gap: 9, background: flagInfo.bg, borderRadius: 12, padding: "11px 13px" } }, /* @__PURE__ */ React.createElement(Icon, { name: flagInfo.icon, size: 17, color: flagInfo.c }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: "var(--cream-dim)" } }, flagInfo.t)), it.note && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: "var(--cream-mute)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 6 } }, "\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435"), /* @__PURE__ */ React.createElement("p", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.5, margin: 0 } }, it.note)), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 20, fontSize: 13, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--gold)", marginBottom: 10 } }, "\u041A\u0430\u043A \u0437\u0430\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 9 } }, /* @__PURE__ */ React.createElement(FieldRow, { icon: "ruler", label: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F", value: it.unitLabel }), it.pack ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(FieldRow, { icon: "boxes", label: "\u0424\u0430\u0441\u043E\u0432\u043A\u0430", value: it.pack.unitPack + " = " + it.pack.per + " \u0448\u0442" }), /* @__PURE__ */ React.createElement(FieldRow, { icon: "pencil", label: "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435 \u043F\u0438\u0441\u0430\u0442\u044C", value: "\xAB" + it.pack.write + "\xBB", accent: true })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(FieldRow, { icon: "hash", label: "\u0417\u0430\u043A\u0430\u0437", value: "\u0428\u0442\u0443\u0447\u043D\u043E" }), /* @__PURE__ */ React.createElement(FieldRow, { icon: "pencil", label: "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435 \u043F\u0438\u0441\u0430\u0442\u044C", value: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E, \u043D\u0430\u043F\u0440. \xAB5\xBB" }))), it.pack && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12, display: "flex", gap: 9, background: "rgba(210,168,98,0.1)", border: "1px solid rgba(210,168,98,0.26)", borderRadius: 12, padding: "11px 13px" } }, /* @__PURE__ */ React.createElement(Icon, { name: "info", size: 17, color: "var(--gold)" }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: "var(--cream-dim)", lineHeight: 1.45 } }, it.pack.hint))))))
+    } }, /* @__PURE__ */ React.createElement(Icon, { name: copied ? "check" : "copy", size: 16 }), copied ? "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E" : "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435")), flagInfo && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12, display: "flex", gap: 9, background: flagInfo.bg, borderRadius: 12, padding: "11px 13px" } }, /* @__PURE__ */ React.createElement(Icon, { name: flagInfo.icon, size: 17, color: flagInfo.c }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: "var(--cream-dim)" } }, flagInfo.t)), it.note && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: "var(--cream-mute)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 6 } }, "\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435"), /* @__PURE__ */ React.createElement("p", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.5, margin: 0 } }, it.note)), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 20, fontSize: 13, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--gold)", marginBottom: 10 } }, "\u041A\u0430\u043A \u0437\u0430\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 9 } }, /* @__PURE__ */ React.createElement(FieldRow, { icon: "ruler", label: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0432 1\u0421", value: it.unitLabel }), packs.map((p, i) => /* @__PURE__ */ React.createElement(FieldRow, { key: i, icon: "boxes", label: "\u0424\u0430\u0441\u043E\u0432\u043A\u0430", value: "1 " + p.n[0] + " = " + C.fmt(p.per) + " " + it.unitLabel })), packs.length ? /* @__PURE__ */ React.createElement(FieldRow, { icon: "pencil", label: "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434", value: "1 " + packs[0].n[0], accent: true }) : /* @__PURE__ */ React.createElement(FieldRow, { icon: "pencil", label: "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434", value: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E, \u043D\u0430\u043F\u0440. \xAB5\xBB" })), packs.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: "var(--cream-mute)", marginTop: 7, lineHeight: 1.45 } }, "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435: \xAB\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\xBB \u2014 \u0441\u043A\u043E\u043B\u044C\u043A\u043E ", packs[0].n[2], ", \xAB\u041A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0439\xBB \u2014 \u0441\u043B\u043E\u0432\u043E \xAB", packs[0].n[0], "\xBB. \u042D\u043C\u0438\u043B\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0434\u0451\u0442."), it.pack && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, borderRadius: 13, padding: "12px 13px", background: "rgba(224,138,106,0.12)", border: "1px solid rgba(224,138,106,0.34)" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 9 } }, /* @__PURE__ */ React.createElement(Icon, { name: "alert-triangle", size: 17, color: "var(--add)", style: { marginTop: 1 } }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: "var(--cream-dim)", lineHeight: 1.45 } }, "\u041F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435, \u0432\u043E\u0437\u0432\u0440\u0430\u0442, \u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435, \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u0430\u044F \u2014 \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u0435\u0434\u0438\u043D\u0438\u0446\u0430\u0445 1\u0421 (", it.unitLabel, ").", packs.length ? " \u041D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, 2 " + C.plural(2, packs[0].n) + " = " + C.fmt(2 * packs[0].per) + " " + it.unitLabel + "." : "")), onCount && /* @__PURE__ */ React.createElement("button", { onClick: () => onCount(it), style: {
+      marginTop: 11,
+      width: "100%",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      background: "var(--choc-600)",
+      color: "var(--cream)",
+      border: "1px solid var(--line-strong)",
+      borderRadius: 11,
+      padding: "11px",
+      fontWeight: 700,
+      fontSize: 13,
+      letterSpacing: ".04em",
+      cursor: "pointer",
+      fontFamily: "var(--font-sans)"
+    } }, /* @__PURE__ */ React.createElement(Icon, { name: "calculator", size: 16, color: "var(--gold)" }), "\u041F\u043E\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0434\u043B\u044F 1\u0421"))))))
   );
 }
 function FieldRow({ icon, label, value, accent }) {
@@ -759,6 +791,293 @@ function Search({ items, onOpen, onTab, wide }) {
   } }, it.title), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 7, marginTop: 5 } }, /* @__PURE__ */ React.createElement(RecBadge, { rec: it.rec, withIcon: false }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 11.5, color: "var(--cream-mute)" } }, it.partName))), /* @__PURE__ */ React.createElement(Icon, { name: "chevron-right", size: 18, color: "var(--cream-mute)" })))))));
 }
 window.Search = Search;
+// ---- Count.jsx ----
+function Count({ wide, onTab, pick, onPicked }) {
+  const C = window.WH_COUNT;
+  const [doc, setDoc] = React.useState(() => localStorage.getItem("wh_count_doc") || "inv");
+  const [q, setQ] = React.useState("");
+  const [who, setWho] = React.useState("all");
+  const [sel, setSel] = React.useState(null);
+  const isDesktop = window.useIsDesktop();
+  React.useEffect(() => {
+    localStorage.setItem("wh_count_doc", doc);
+  }, [doc]);
+  React.useEffect(() => {
+    if (pick) {
+      const it = C.byCatalog(pick);
+      if (it) setSel(it);
+      if (onPicked) onPicked();
+    }
+  }, [pick]);
+  const d = C.DOCS.find((x) => x.key === doc) || C.DOCS[0];
+  const list = C.search(q).filter((it) => who === "all" || it.who === who || it.who === "\u0432\u0441\u0435");
+  const groups = ["\u0423\u043F\u0430\u043A\u043E\u0432\u043A\u0430", "\u041F\u0440\u043E\u0447\u0435\u0435", "\u0421\u044B\u0440\u044C\u0451"].map((wh) => [wh, list.filter((it) => it.wh === wh)]).filter((g) => g[1].length);
+  const box = wide ? { maxWidth: 760, margin: "0 auto", width: "100%", boxSizing: "border-box" } : null;
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", height: "100%" } }, /* @__PURE__ */ React.createElement(TopBar, { title: "\u041A\u0430\u043A \u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0432 1\u0421", subtitle: "\u0420\u0443\u043A\u0430\u0432\u0430, \u0431\u043B\u043E\u043A\u0438 \u0438 \u043F\u0430\u0447\u043A\u0438 \u2192 \u0447\u0438\u0441\u043B\u043E \u0434\u043B\u044F 1\u0421", onBack: () => onTab("home") }), /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement("div", { className: "fade-in", style: box }, /* @__PURE__ */ React.createElement("div", { style: { padding: "20px 20px 6px" } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { marginBottom: 8 } }, "\u0421\u0430\u043C \u043F\u0438\u0448\u0435\u0448\u044C \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442?"), /* @__PURE__ */ React.createElement("h1", { className: "h-screen", style: { fontSize: wide ? 28 : 23, lineHeight: 1.15 } }, "\u041F\u0438\u0448\u0438 \u0442\u0430\u043A, \u043A\u0430\u043A \u0441\u0447\u0438\u0442\u0430\u0435\u0442 1\u0421"), /* @__PURE__ */ React.createElement("p", { style: { color: "var(--cream-dim)", fontSize: 14.5, lineHeight: 1.5, margin: "10px 0 0" } }, "\u0421\u0442\u0430\u043A\u0430\u043D\u044B \u0438 \u043A\u0440\u044B\u0448\u043A\u0438 \u2014 \u0432 \u0448\u0442\u0443\u043A\u0430\u0445, \u043C\u043E\u043B\u043E\u043A\u043E \u0438 \u0441\u043B\u0438\u0432\u043A\u0438 \u2014 \u0432 \u043A\u0438\u043B\u043E\u0433\u0440\u0430\u043C\u043C\u0430\u0445. \u0412\u044B\u0431\u0435\u0440\u0438 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0438 \u043F\u043E\u0437\u0438\u0446\u0438\u044E: \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0441\u043A\u0430\u0436\u0435\u0442, \u043A\u0430\u043A\u043E\u0435 \u0447\u0438\u0441\u043B\u043E \u043F\u0438\u0441\u0430\u0442\u044C.")), /* @__PURE__ */ React.createElement("div", { style: { padding: "12px 0 0" } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { margin: "0 20px 10px", color: "var(--cream-mute)" } }, "\u041A\u0430\u043A\u043E\u0439 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, overflowX: "auto", padding: "0 20px 4px", flexWrap: wide ? "wrap" : "nowrap" } }, C.DOCS.map((x) => /* @__PURE__ */ React.createElement(Chip, { key: x.key, active: x.key === doc, icon: x.icon, onClick: () => setDoc(x.key) }, x.short))), /* @__PURE__ */ React.createElement("div", { style: {
+    margin: "12px 20px 0",
+    display: "flex",
+    gap: 11,
+    borderRadius: 14,
+    padding: "13px 14px",
+    background: d.free ? "rgba(159,192,106,0.12)" : "rgba(224,138,106,0.12)",
+    border: "1px solid " + (d.free ? "rgba(159,192,106,0.36)" : "rgba(224,138,106,0.36)")
+  } }, /* @__PURE__ */ React.createElement(Icon, { name: d.free ? "check-circle" : "alert-triangle", size: 20, color: d.free ? "var(--ok)" : "var(--add)", style: { marginTop: 1 } }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14.5, fontWeight: 700, color: "var(--cream)" } }, d.title), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.45, marginTop: 3 } }, d.text)))), /* @__PURE__ */ React.createElement("div", { style: { padding: "18px 20px 0" } }, /* @__PURE__ */ React.createElement("form", { autoComplete: "off", onSubmit: (e) => e.preventDefault(), role: "search", style: {
+    display: "flex",
+    alignItems: "center",
+    gap: 10,
+    background: "var(--choc-800)",
+    border: "1px solid var(--line-strong)",
+    borderRadius: 14,
+    padding: "12px 14px"
+  } }, /* @__PURE__ */ React.createElement(Icon, { name: "search", size: 19, color: "var(--gold)" }), /* @__PURE__ */ React.createElement(
+    "input",
+    {
+      value: q,
+      onChange: (e) => setQ(e.target.value),
+      placeholder: "\u041D\u0430\u043F\u0440\u0438\u043C\u0435\u0440: \u0441\u0442\u0430\u043A\u0430\u043D\u0447\u0438\u043A, \u043C\u043E\u043B\u043E\u043A\u043E, \u0441\u0430\u043B\u0444\u0435\u0442\u043A\u0438",
+      name: "wh-count-q",
+      autoComplete: "off",
+      "aria-label": "\u041F\u043E\u0438\u0441\u043A \u043F\u043E\u0437\u0438\u0446\u0438\u0438",
+      style: { flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", color: "var(--cream)", fontFamily: "var(--font-sans)", fontSize: 15 }
+    }
+  ), q && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setQ(""), "aria-label": "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C", style: { background: "none", border: "none", color: "var(--cream-mute)", cursor: "pointer", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(Icon, { name: "x", size: 18 }))), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10 } }, /* @__PURE__ */ React.createElement(Chip, { active: who === "all", onClick: () => setWho("all") }, "\u0412\u0441\u0435"), /* @__PURE__ */ React.createElement(Chip, { active: who === "\u0431\u0430\u0440", icon: "coffee", onClick: () => setWho("\u0431\u0430\u0440") }, "\u0411\u0430\u0440"), /* @__PURE__ */ React.createElement(Chip, { active: who === "\u043C\u0430\u0433\u0430\u0437\u0438\u043D", icon: "store", onClick: () => setWho("\u043C\u0430\u0433\u0430\u0437\u0438\u043D") }, "\u041C\u0430\u0433\u0430\u0437\u0438\u043D"))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 16px 0" } }, groups.length === 0 && /* @__PURE__ */ React.createElement("div", { style: { textAlign: "center", padding: "36px 20px", color: "var(--cream-mute)", fontSize: 14 } }, "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u0438. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 \u0434\u0440\u0443\u0433\u043E\u0435 \u0441\u043B\u043E\u0432\u043E \u2014 \xAB\u0441\u0442\u0430\u043A\u0430\u043D\xBB, \xAB\u043C\u043E\u043B\u043E\u043A\u043E\xBB, \xAB\u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438\xBB."), groups.map(([wh, arr]) => /* @__PURE__ */ React.createElement("div", { key: wh, style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { margin: "0 4px 9px" } }, "\u0421\u043A\u043B\u0430\u0434 ", wh, " \xB7 ", arr.length), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, arr.map((it) => /* @__PURE__ */ React.createElement(CountRow, { key: it.name, it, onOpen: () => setSel(it) })))))), /* @__PURE__ */ React.createElement("div", { className: "card", style: { margin: "22px 20px 0", padding: "13px 14px", display: "flex", gap: 11 } }, /* @__PURE__ */ React.createElement(Icon, { name: "info", size: 19, color: "var(--gold)", style: { marginTop: 1 } }), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.45 } }, "\u041A\u0430\u043A \u043F\u043E\u043D\u044F\u0442\u044C \u0435\u0434\u0438\u043D\u0438\u0446\u0443: \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u044F\u0434\u043E\u043C \u0441 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u043C \u0441\u0442\u043E\u0438\u0442 ", /* @__PURE__ */ React.createElement("b", { style: { color: "var(--cream)" } }, "\xAB\u0415\u0434.\xBB"), " \u2014 \u0448\u0442, \u043A\u0433, \u043B \u0438\u043B\u0438 \u043F\u0430\u0447\u043A\u0430. \u041F\u0438\u0448\u0438 \u0447\u0438\u0441\u043B\u043E \u0438\u043C\u0435\u043D\u043D\u043E \u0432 \u043D\u0435\u0439.")), /* @__PURE__ */ React.createElement("div", { style: { padding: "24px 20px 8px" } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { marginBottom: 10 } }, "\u0422\u0430\u043A \u043D\u0435 \u043F\u0438\u0448\u0435\u043C"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 8, gridTemplateColumns: wide ? "1fr 1fr" : "1fr" } }, C.MISTAKES.map((m, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "card", style: { padding: "12px 14px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11.5, color: "var(--cream-mute)", letterSpacing: ".06em", textTransform: "uppercase" } }, m.doc, " \xB7 ", m.item), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, marginTop: 7 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, fontWeight: 800, color: "var(--add)", textDecoration: "line-through" } }, m.wrong), /* @__PURE__ */ React.createElement(Icon, { name: "arrow-right", size: 16, color: "var(--cream-mute)" }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, fontWeight: 800, color: "var(--ok)" } }, m.right)), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-dim)", marginTop: 4 } }, m.why)))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: "var(--cream-mute)", lineHeight: 1.5, marginTop: 14 } }, "\u0424\u0430\u0441\u043E\u0432\u043A\u0438 \u0432\u0437\u044F\u0442\u044B \u0438\u0437 \u043E\u0442\u0433\u0440\u0443\u0437\u043E\u043A \u0441\u043A\u043B\u0430\u0434\u0430 \u0418\u0431\u0440\u0430\u0438\u043C\u043E\u0432\u0430 \u0437\u0430 2026 \u0433\u043E\u0434. \u0415\u0441\u043B\u0438 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043E\u043C\u0435\u043D\u044F\u043B\u0430\u0441\u044C \u0444\u0430\u0441\u043E\u0432\u043A\u0430 \u2014 \u0441\u043A\u0430\u0436\u0438 \u0443\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0449\u0435\u0439, \u043C\u044B \u043E\u0431\u043D\u043E\u0432\u0438\u043C.")), /* @__PURE__ */ React.createElement("div", { style: { height: 12 } }))), sel && /* @__PURE__ */ React.createElement(CountSheet, { it: sel, doc: d, desktop: isDesktop, onClose: () => setSel(null) }));
+}
+function CountThumb({ it, size, eager }) {
+  const icon = it.wh === "\u0421\u044B\u0440\u044C\u0451" ? "milk" : it.wh === "\u0423\u043F\u0430\u043A\u043E\u0432\u043A\u0430" ? "package" : "spray-can";
+  if (it.img) return /* @__PURE__ */ React.createElement("img", { src: "./assets/warehouse/" + it.img, alt: "", loading: eager ? "eager" : "lazy", style: { width: size, height: size, objectFit: "cover", borderRadius: 11, background: "#fff", flex: "0 0 auto" } });
+  return /* @__PURE__ */ React.createElement("span", { style: { width: size, height: size, borderRadius: 11, background: "var(--choc-600)", color: "var(--gold)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto" } }, /* @__PURE__ */ React.createElement(Icon, { name: icon, size: Math.round(size * 0.45) }));
+}
+function CountRow({ it, onOpen }) {
+  const C = window.WH_COUNT;
+  return /* @__PURE__ */ React.createElement("button", { onClick: onOpen, className: "row-tap card", style: { display: "flex", alignItems: "center", gap: 12, padding: 9, textAlign: "left", width: "100%" } }, /* @__PURE__ */ React.createElement(CountThumb, { it, size: 52 }), /* @__PURE__ */ React.createElement("span", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("span", { style: { display: "block", fontSize: 14.5, fontWeight: 700, color: "var(--cream)", lineHeight: 1.3 } }, it.title), /* @__PURE__ */ React.createElement("span", { style: { display: "block", fontSize: 12.5, color: "var(--gold)", marginTop: 3 } }, C.rule(it))), /* @__PURE__ */ React.createElement("span", { className: "badge oba", style: { flex: "0 0 auto" } }, C.UNITS[it.unit].short), /* @__PURE__ */ React.createElement(Icon, { name: "calculator", size: 18, color: "var(--cream-mute)" }));
+}
+function CountSheet({ it, doc, desktop, onClose }) {
+  const C = window.WH_COUNT;
+  const U = C.UNITS[it.unit];
+  const packs = it.packs || [];
+  const [cnt, setCnt] = React.useState(() => packs.map(() => 0));
+  const [loose, setLoose] = React.useState("");
+  const [frac, setFrac] = React.useState(0);
+  const [grams, setGrams] = React.useState("");
+  const [show, setShow] = React.useState(false);
+  const [copied, setCopied] = React.useState("");
+  const [allV, setAllV] = React.useState(false);
+  React.useEffect(() => {
+    const t = setTimeout(() => setShow(true), 10);
+    return () => clearTimeout(t);
+  }, []);
+  const close = () => {
+    setShow(false);
+    setTimeout(onClose, 220);
+  };
+  const num = (s) => {
+    const v = parseFloat(String(s).replace(",", "."));
+    return isNaN(v) || v < 0 ? 0 : v;
+  };
+  const openBase = packs.length ? packs[0].per : 1;
+  const total = packs.reduce((s, p, i) => s + cnt[i] * p.per, 0) + num(loose) + (it.open === "frac" ? frac * openBase : 0) + (it.open === "grams" ? num(grams) / 1e3 : 0);
+  const empty = total === 0;
+  const looseWord = it.looseWord || (it.unit === "\u0448\u0442" ? ["\u0448\u0442\u0443\u043A\u0430", "\u0448\u0442\u0443\u043A\u0438", "\u0448\u0442\u0443\u043A"] : it.unit === "\u043F\u0430\u0447\u043A\u0430" ? ["\u043F\u0430\u0447\u043A\u0430", "\u043F\u0430\u0447\u043A\u0438", "\u043F\u0430\u0447\u0435\u043A"] : it.unit === "\u0443\u043F\u0430\u043A" ? ["\u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0430", "\u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0438", "\u0443\u043F\u0430\u043A\u043E\u0432\u043E\u043A"] : null);
+  const showLoose = it.loose && looseWord;
+  const usedPacks = cnt.map((c, i) => [c, i]).filter(([c]) => c > 0);
+  const reqHint = doc.free && usedPacks.length === 1 && !num(loose) && !frac && !num(grams) ? { q: usedPacks[0][0], w: C.plural(usedPacks[0][0], packs[usedPacks[0][1]].n) } : null;
+  const copy = (text, key) => {
+    const done = () => {
+      setCopied(key);
+      setTimeout(() => setCopied(""), 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+    else done();
+  };
+  const step = (i, d) => setCnt((a) => a.map((v, j) => j === i ? Math.max(0, v + d) : v));
+  const panel = desktop ? {
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    width: "min(500px, 94%)",
+    maxHeight: "90%",
+    background: "var(--choc-800)",
+    borderRadius: 24,
+    transform: show ? "translate(-50%, -50%)" : "translate(-50%, -47%)",
+    opacity: show ? 1 : 0,
+    transition: "transform .24s var(--ease-out), opacity .2s ease",
+    display: "flex",
+    flexDirection: "column",
+    boxShadow: "0 26px 70px rgba(0,0,0,0.55)"
+  } : {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    maxHeight: "94%",
+    background: "var(--choc-800)",
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    transform: show ? "translateY(0)" : "translateY(100%)",
+    transition: "transform .24s var(--ease-out)",
+    display: "flex",
+    flexDirection: "column",
+    boxShadow: "0 -16px 50px rgba(0,0,0,0.5)"
+  };
+  const label = { fontSize: 11, color: "var(--cream-mute)", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 7 };
+  return /* @__PURE__ */ React.createElement("div", { style: { position: "fixed", inset: 0, zIndex: 60 }, role: "dialog", "aria-modal": "true", "aria-label": "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440: " + it.title }, /* @__PURE__ */ React.createElement("div", { onClick: close, style: { position: "absolute", inset: 0, background: "rgba(15,8,3,0.6)", opacity: show ? 1 : 0, transition: "opacity .22s ease" } }), /* @__PURE__ */ React.createElement("div", { style: panel }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", padding: "10px 0 4px", position: "relative" } }, !desktop && /* @__PURE__ */ React.createElement("span", { style: { width: 40, height: 4, borderRadius: 999, background: "var(--line-strong)" } }), /* @__PURE__ */ React.createElement("button", { onClick: close, "aria-label": "\u0417\u0430\u043A\u0440\u044B\u0442\u044C", style: {
+    position: "absolute",
+    right: 14,
+    top: 8,
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    background: "var(--choc-600)",
+    border: "none",
+    color: "var(--cream)",
+    cursor: "pointer",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center"
+  } }, /* @__PURE__ */ React.createElement(Icon, { name: "x", size: 18 }))), /* @__PURE__ */ React.createElement("div", { className: "scroll", style: { padding: "6px 18px 22px" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 13, alignItems: "center", paddingRight: 30 } }, /* @__PURE__ */ React.createElement(CountThumb, { it, size: 64, eager: true }), /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 17, fontWeight: 800, color: "var(--cream)", lineHeight: 1.25 } }, it.title), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-mute)", marginTop: 4 } }, "\u0421\u043A\u043B\u0430\u0434 ", it.wh))), it.anyFlavour && it.variants ? null : /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, background: "var(--choc-700)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "11px 13px", display: "flex", alignItems: "center", gap: 10 } }, /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 10.5, color: "var(--cream-mute)", letterSpacing: ".1em", textTransform: "uppercase" } }, "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0432 1\u0421"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, fontWeight: 700, color: "var(--cream)", marginTop: 3, lineHeight: 1.35 } }, it.name)), /* @__PURE__ */ React.createElement("button", { onClick: () => copy(it.name, "name"), "aria-label": "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435", style: {
+    flex: "0 0 auto",
+    width: 40,
+    height: 40,
+    borderRadius: 11,
+    border: "none",
+    cursor: "pointer",
+    background: copied === "name" ? "rgba(159,192,106,0.18)" : "var(--gold)",
+    color: copied === "name" ? "var(--ok)" : "var(--choc-900)",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center"
+  } }, /* @__PURE__ */ React.createElement(Icon, { name: copied === "name" ? "check" : "copy", size: 18 }))), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 10, display: "flex", gap: 10, alignItems: "flex-start", background: "rgba(210,168,98,0.1)", border: "1px solid rgba(210,168,98,0.28)", borderRadius: 13, padding: "11px 13px" } }, /* @__PURE__ */ React.createElement("span", { className: "badge bar", style: { flex: "0 0 auto", marginTop: 1 } }, U.short), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.45 } }, /* @__PURE__ */ React.createElement("b", { style: { color: "var(--cream)" } }, "\u0412 1\u0421 ", U.word, "."), " ", it.note || U.what)), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18 } }, /* @__PURE__ */ React.createElement("div", { style: label }, "\u0427\u0442\u043E \u0443 \u0442\u0435\u0431\u044F \u0432 \u0440\u0443\u043A\u0430\u0445"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 9 } }, packs.map((p, i) => /* @__PURE__ */ React.createElement(
+    Stepper,
+    {
+      key: i,
+      title: cap(p.n[2]),
+      sub: "1 " + p.n[0] + " = " + C.fmt(p.per) + " " + U.short + (p.hint ? " (" + p.hint + ")" : ""),
+      value: cnt[i],
+      onMinus: () => step(i, -1),
+      onPlus: () => step(i, 1),
+      onSet: (v) => setCnt((a) => a.map((x, j) => j === i ? Math.max(0, Math.floor(num(v))) : x))
+    }
+  )), showLoose && /* @__PURE__ */ React.createElement(
+    NumField,
+    {
+      title: packs.length ? "\u0418 \u0435\u0449\u0451 \u043F\u043E\u0448\u0442\u0443\u0447\u043D\u043E" : cap(looseWord[2]),
+      sub: packs.length ? looseWord[2] + " \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E" : !it.looseWord && it.unit !== "\u0448\u0442" ? "\u043E\u0442\u043A\u0440\u044B\u0442\u0443\u044E \u0442\u043E\u0436\u0435 \u0441\u0447\u0438\u0442\u0430\u0435\u043C \u0437\u0430 1" : it.looseWord ? "1 " + looseWord[0] + " = 1 " + U.short : "\u0441\u0447\u0438\u0442\u0430\u0435\u043C \u043A\u0430\u0436\u0434\u0443\u044E",
+      value: loose,
+      onChange: setLoose
+    }
+  ), it.open === "frac" && /* @__PURE__ */ React.createElement("div", { className: "card", style: { padding: "12px 13px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, fontWeight: 700, color: "var(--cream)" } }, "\u041E\u0442\u043A\u0440\u044B\u0442\u0430\u044F ", packs.length ? packs[0].n[0] : "\u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0430"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-mute)", marginTop: 2 } }, "\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C \u043D\u0430 \u0433\u043B\u0430\u0437"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 7, marginTop: 10, flexWrap: "wrap" } }, [[0, "\u043D\u0435\u0442"], [0.25, "\xBC"], [0.5, "\xBD"], [0.75, "\xBE"]].map(([v, t]) => /* @__PURE__ */ React.createElement(Chip, { key: t, active: frac === v, onClick: () => setFrac(v) }, t)))), it.open === "grams" && /* @__PURE__ */ React.createElement(NumField, { title: packs.length ? "\u041E\u0442\u043A\u0440\u044B\u0442\u0430\u044F \u043F\u0430\u0447\u043A\u0430, \u0432\u0437\u0432\u0435\u0441\u0438\u043B" : "\u0412\u0437\u0432\u0435\u0441\u0438\u043B", sub: "\u0433\u0440\u0430\u043C\u043C\u043E\u0432 \u043D\u0430 \u0432\u0435\u0441\u0430\u0445 (\u0431\u0435\u0437 \u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0438)", value: grams, onChange: setGrams, suffix: "\u0433" }))), /* @__PURE__ */ React.createElement("div", { style: {
+    marginTop: 16,
+    borderRadius: 16,
+    padding: "15px 16px",
+    background: empty ? "var(--choc-700)" : "linear-gradient(105deg, #d2a862, #b98e48)",
+    border: empty ? "1px dashed var(--line-strong)" : "none",
+    display: "flex",
+    alignItems: "center",
+    gap: 12
+  }, "aria-live": "polite" }, /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", fontWeight: 700, color: empty ? "var(--cream-mute)" : "rgba(34,20,9,0.7)" } }, doc.free ? "\u042D\u0442\u043E " + U.short + " \u0432 1\u0421" : "\u041F\u0438\u0448\u0438 \u0432 \xAB\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\xBB"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 32, fontWeight: 800, lineHeight: 1.1, marginTop: 3, color: empty ? "var(--cream-mute)" : "var(--choc-900)" } }, C.fmt(total), " ", /* @__PURE__ */ React.createElement("span", { style: { fontSize: 16, fontWeight: 700 } }, U.short))), !empty && /* @__PURE__ */ React.createElement("button", { onClick: () => copy(C.fmt(total), "num"), "aria-label": "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0447\u0438\u0441\u043B\u043E", style: {
+    flex: "0 0 auto",
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    border: "none",
+    cursor: "pointer",
+    background: "rgba(34,20,9,0.16)",
+    color: "var(--choc-900)",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center"
+  } }, /* @__PURE__ */ React.createElement(Icon, { name: copied === "num" ? "check" : "copy", size: 20 }))), empty && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-mute)", marginTop: 8 } }, "\u041D\u0430\u0436\u043C\u0438 \xAB+\xBB \u0438\u043B\u0438 \u0432\u043F\u0438\u0448\u0438 \u0447\u0438\u0441\u043B\u043E \u2014 \u0441\u0440\u0430\u0437\u0443 \u0443\u0432\u0438\u0434\u0438\u0448\u044C \u043E\u0442\u0432\u0435\u0442."), doc.free && packs.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 10, display: "flex", gap: 10, background: "rgba(159,192,106,0.12)", border: "1px solid rgba(159,192,106,0.32)", borderRadius: 13, padding: "11px 13px" } }, /* @__PURE__ */ React.createElement(Icon, { name: "send", size: 17, color: "var(--ok)", style: { marginTop: 1 } }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: "var(--cream-dim)", lineHeight: 1.45 } }, reqHint ? /* @__PURE__ */ React.createElement("span", null, "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434 \u043C\u043E\u0436\u043D\u043E \u0442\u0430\u043A: \xAB\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\xBB ", /* @__PURE__ */ React.createElement("b", { style: { color: "var(--cream)" } }, reqHint.q), ", \xAB\u041A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0439\xBB ", /* @__PURE__ */ React.createElement("b", { style: { color: "var(--cream)" } }, "\xAB", reqHint.w, "\xBB"), ". \u042D\u043C\u0438\u043B\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0434\u0451\u0442.") : /* @__PURE__ */ React.createElement("span", null, "\u0412 \u0437\u0430\u044F\u0432\u043A\u0435 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434 \u043C\u043E\u0436\u043D\u043E \u043F\u0438\u0441\u0430\u0442\u044C \u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0430\u043C\u0438: \u0447\u0438\u0441\u043B\u043E \u0432 \xAB\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\xBB, \u0441\u043B\u043E\u0432\u043E (\xAB\u0440\u0443\u043A\u0430\u0432\u0430\xBB, \xAB\u0431\u043B\u043E\u043A\u0430\xBB) \u0432 \xAB\u041A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0439\xBB. \u042D\u043C\u0438\u043B\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0434\u0451\u0442."))), it.anyFlavour && it.variants && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18 } }, /* @__PURE__ */ React.createElement("div", { style: label }, "\u041A\u0430\u0436\u0434\u044B\u0439 \u0432\u043A\u0443\u0441 \u2014 \u0441\u0432\u043E\u044F \u0441\u0442\u0440\u043E\u043A\u0430 \u0432 1\u0421"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 7 } }, (allV ? it.variants : it.variants.slice(0, 8)).map((v) => /* @__PURE__ */ React.createElement("button", { key: v, onClick: () => copy(v, v), style: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    cursor: "pointer",
+    padding: "8px 11px",
+    borderRadius: 10,
+    fontFamily: "var(--font-sans)",
+    fontSize: 12.5,
+    fontWeight: 600,
+    textAlign: "left",
+    border: "1px solid " + (copied === v ? "rgba(159,192,106,0.5)" : "var(--line-strong)"),
+    background: copied === v ? "rgba(159,192,106,0.16)" : "var(--choc-700)",
+    color: copied === v ? "var(--ok)" : "var(--cream)"
+  } }, /* @__PURE__ */ React.createElement(Icon, { name: copied === v ? "check" : "copy", size: 13 }), v))), it.variants.length > 8 && !allV && /* @__PURE__ */ React.createElement("button", { onClick: () => setAllV(true), style: {
+    marginTop: 8,
+    background: "none",
+    border: "none",
+    color: "var(--gold)",
+    cursor: "pointer",
+    fontFamily: "var(--font-sans)",
+    fontSize: 13,
+    fontWeight: 700,
+    padding: "4px 0"
+  } }, "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0432\u0441\u0435 ", it.variants.length), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: "var(--cream-mute)", marginTop: 7 } }, "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u2014 \u043E\u043D\u043E \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0435\u0442\u0441\u044F. \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0432\u043A\u0443\u0441\u0430 \u2014 \u0441\u0432\u043E\u0435\u0439 \u0441\u0442\u0440\u043E\u043A\u043E\u0439.")))));
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function Stepper({ title, sub, value, onMinus, onPlus, onSet }) {
+  const btn = {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    border: "1px solid var(--line-strong)",
+    background: "var(--choc-600)",
+    color: "var(--cream)",
+    cursor: "pointer",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flex: "0 0 auto"
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "card", style: { padding: "10px 11px 10px 13px", display: "flex", alignItems: "center", gap: 10 } }, /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, fontWeight: 700, color: "var(--cream)" } }, title), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--gold)", marginTop: 2 } }, sub)), /* @__PURE__ */ React.createElement("button", { onClick: onMinus, "aria-label": "\u041C\u0435\u043D\u044C\u0448\u0435: " + title, style: btn }, /* @__PURE__ */ React.createElement(Icon, { name: "minus", size: 18 })), /* @__PURE__ */ React.createElement(
+    "input",
+    {
+      value,
+      onChange: (e) => onSet(e.target.value),
+      inputMode: "numeric",
+      "aria-label": title,
+      autoComplete: "off",
+      style: {
+        width: 52,
+        height: 44,
+        textAlign: "center",
+        borderRadius: 12,
+        border: "1px solid var(--line-strong)",
+        background: "var(--choc-800)",
+        color: "var(--cream)",
+        fontSize: 18,
+        fontWeight: 800,
+        fontFamily: "var(--font-sans)",
+        outline: "none"
+      }
+    }
+  ), /* @__PURE__ */ React.createElement("button", { onClick: onPlus, "aria-label": "\u0411\u043E\u043B\u044C\u0448\u0435: " + title, style: { ...btn, background: "var(--gold)", color: "var(--choc-900)", border: "none" } }, /* @__PURE__ */ React.createElement(Icon, { name: "plus", size: 18 })));
+}
+function NumField({ title, sub, value, onChange, suffix }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "card", style: { padding: "10px 11px 10px 13px", display: "flex", alignItems: "center", gap: 10 } }, /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, fontWeight: 700, color: "var(--cream)" } }, title), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-mute)", marginTop: 2 } }, sub)), /* @__PURE__ */ React.createElement(
+    "input",
+    {
+      value,
+      onChange: (e) => onChange(e.target.value.replace(/[^0-9.,]/g, "")),
+      inputMode: "decimal",
+      placeholder: "0",
+      "aria-label": title,
+      autoComplete: "off",
+      style: {
+        width: 92,
+        height: 44,
+        textAlign: "center",
+        borderRadius: 12,
+        border: "1px solid var(--line-strong)",
+        background: "var(--choc-800)",
+        color: "var(--cream)",
+        fontSize: 18,
+        fontWeight: 800,
+        fontFamily: "var(--font-sans)",
+        outline: "none"
+      }
+    }
+  ), suffix && /* @__PURE__ */ React.createElement("span", { style: { fontSize: 14, color: "var(--cream-mute)", fontWeight: 700 } }, suffix));
+}
+window.Count = Count;
 // ---- app.jsx ----
 function App() {
   const [items, setItems] = React.useState(null);
@@ -768,6 +1087,7 @@ function App() {
   });
   const [part, setPart] = React.useState("posuda");
   const [sheet, setSheet] = React.useState(null);
+  const [countPick, setCountPick] = React.useState(null);
   const isDesktop = window.useIsDesktop();
   React.useEffect(() => {
     window.WH.load().then(setItems).catch((e) => {
@@ -787,13 +1107,19 @@ function App() {
     setSheet(null);
     setTab("catalog");
   };
+  const openCount = (it) => {
+    setSheet(null);
+    setCountPick(it);
+    setTab("count");
+  };
+  const countEl = (wide) => /* @__PURE__ */ React.createElement(Count, { wide, onTab: goTab, pick: countPick, onPicked: () => setCountPick(null) });
   if (!items) {
     return /* @__PURE__ */ React.createElement("div", { style: { flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, color: "var(--cream-mute)" } }, /* @__PURE__ */ React.createElement("img", { src: "./assets/logos/yahya-logo-gold.png", alt: "YAHYA", style: { height: 30, opacity: 0.9 } }), /* @__PURE__ */ React.createElement("div", { style: { width: 26, height: 26, border: "3px solid var(--choc-600)", borderTopColor: "var(--gold)", borderRadius: 999, animation: "spin 0.8s linear infinite" } }), /* @__PURE__ */ React.createElement("style", null, "@keyframes spin{to{transform:rotate(360deg)}}"));
   }
-  const showNav = tab === "home" || tab === "catalog" || tab === "search";
+  const showNav = tab === "home" || tab === "catalog" || tab === "search" || tab === "count";
   if (isDesktop) {
-    return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", minHeight: 0, position: "relative" } }, /* @__PURE__ */ React.createElement(Sidebar, { tab, onTab: goTab }), /* @__PURE__ */ React.createElement("main", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, wide: true, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { wide: true, onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, wide: true, initialPart: part, onOpen: setSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, wide: true, onOpen: setSheet, onTab: goTab })), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { it: sheet, desktop: true, onClose: () => setSheet(null) }));
+    return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", minHeight: 0, position: "relative" } }, /* @__PURE__ */ React.createElement(Sidebar, { tab, onTab: goTab }), /* @__PURE__ */ React.createElement("main", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, wide: true, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { wide: true, onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, wide: true, initialPart: part, onOpen: setSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, wide: true, onOpen: setSheet, onTab: goTab }), tab === "count" && countEl(true)), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { it: sheet, desktop: true, onClose: () => setSheet(null), onCount: openCount }));
   }
-  return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", flexDirection: "column", position: "relative", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, initialPart: part, onOpen: setSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, onOpen: setSheet, onTab: goTab }), showNav && /* @__PURE__ */ React.createElement(BottomNav, { tab, onTab: goTab }), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { it: sheet, onClose: () => setSheet(null) }));
+  return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", flexDirection: "column", position: "relative", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, initialPart: part, onOpen: setSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, onOpen: setSheet, onTab: goTab }), tab === "count" && countEl(false), showNav && /* @__PURE__ */ React.createElement(BottomNav, { tab, onTab: goTab }), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { it: sheet, onClose: () => setSheet(null), onCount: openCount }));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));

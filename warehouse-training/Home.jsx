@@ -18,7 +18,7 @@ function Home({ items, onTab, onPart, onSearch, wide }) {
         <div className="eyebrow" style={{ marginBottom: 10 }}>Склад Ибраимова · ХОЗ</div>
         <h1 className="h-screen" style={{ fontSize: wide ? 34 : 27, lineHeight: 1.12 }}>Заявки на склад ХОЗ</h1>
         <p style={{ color: "var(--cream-dim)", fontSize: 14.5, margin: "12px 0 0", maxWidth: 320 }}>
-          Научись заказывать правильно за 5 минут — что есть на складе и как это заказывать.
+          Как заказать на складе и как посчитать для 1С: рукава, блоки и пачки.
         </p>
 
         {/* search */}
@@ -36,8 +36,11 @@ function Home({ items, onTab, onPart, onSearch, wide }) {
       {/* two big entries */}
       <div style={{ padding: "6px 20px 0", display: "grid", gap: 12, gridTemplateColumns: wide ? "1fr 1fr" : "1fr" }}>
         <BigEntry icon="list-checks" title="Как создать заявку"
-          desc="Пошаговый гайд в 1С — 6 простых шагов" tone="gold"
+          desc="Пошаговый гайд в 1С — 7 простых шагов" tone="gold"
           onClick={() => onTab("guide")} />
+        <BigEntry icon="calculator" title="Как считать в 1С"
+          desc="Перемещение, возврат, списание, контрольная: сколько писать" tone="gold"
+          onClick={() => onTab("count")} />
         <BigEntry icon="boxes" title="Что есть на складе"
           desc={items.length + " позиций с фото и правилами заказа"} tone="plain"
           onClick={() => onTab("catalog")} />

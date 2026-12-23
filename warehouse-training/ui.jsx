@@ -128,6 +128,7 @@ function BottomNav({ tab, onTab }) {
   const items = [
     { key: "home", label: "Главная", icon: "house" },
     { key: "guide", label: "Заявка", icon: "list-checks" },
+    { key: "count", label: "Считать", icon: "calculator" },
     { key: "catalog", label: "Склад", icon: "boxes" },
     { key: "search", label: "Поиск", icon: "search" },
   ];
@@ -135,7 +136,7 @@ function BottomNav({ tab, onTab }) {
     <nav style={{
       position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 30,
       background: "rgba(28,16,8,0.92)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
-      borderTop: "1px solid var(--line)", display: "grid", gridTemplateColumns: "repeat(4,1fr)",
+      borderTop: "1px solid var(--line)", display: "grid", gridTemplateColumns: "repeat(5,1fr)",
       padding: "8px 6px calc(8px + env(safe-area-inset-bottom))",
     }}>
       {items.map((it) => {
@@ -172,6 +173,7 @@ function Sidebar({ tab, onTab }) {
   const items = [
     { key: "home", label: "Главная", icon: "house" },
     { key: "guide", label: "Как создать заявку", icon: "list-checks" },
+    { key: "count", label: "Как считать в 1С", icon: "calculator" },
     { key: "catalog", label: "Что есть на складе", icon: "boxes" },
     { key: "search", label: "Поиск", icon: "search" },
   ];
