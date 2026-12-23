@@ -1110,9 +1110,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
     <!-- Поиск по всем карточкам (все локации). Поле статичное — не перерисовывается. -->
     <div class="products-search-wrap" role="search">
       <label for="productSearch" class="sr-only">Поиск по продуктам</label>
-      <input class="glossary-search products-search" type="search" id="productSearch"
+      <form style="display:contents" role="none" autocomplete="off" onsubmit="return false"><input class="glossary-search products-search" type="search" id="productSearch"
         placeholder="Поиск: название, вкус…" autocomplete="off" enterkeyhint="search"
-        oninput="handleProductSearch(this.value)">
+        oninput="handleProductSearch(this.value)"></form>
     </div>
     <div class="nav-categories" id="navCategories"></div>
   </div>
@@ -1192,8 +1192,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
        поле пересоздавалось, терялись пробелы/регистр и закрывалась клавиатура -->
   <div class="scripts-search-wrap" role="search">
     <label for="scriptsSearchInput" class="sr-only">Поиск по скриптам и правилам</label>
-    <input class="scripts-search" type="search" id="scriptsSearchInput" placeholder="Поиск по всем скриптам и правилам…"
-      autocomplete="off" enterkeyhint="search" oninput="handleScriptSearch(this.value)">
+    <form style="display:contents" role="none" autocomplete="off" onsubmit="return false"><input class="scripts-search" type="search" id="scriptsSearchInput" placeholder="Поиск по всем скриптам и правилам…"
+      autocomplete="off" enterkeyhint="search" oninput="handleScriptSearch(this.value)"></form>
     <div class="scripts-quick" role="group" aria-label="Быстрый поиск: что говорит гость">
       <span class="scripts-quick-lbl">Гость говорит:</span>
       <button type="button" class="scripts-quick-btn" onclick="quickScriptSearch('дорог')">«Дорого»</button>
@@ -1214,7 +1214,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
   </div>
   <div class="glossary-search-bar" role="search">
     <label for="glossarySearch" class="sr-only">Поиск термина</label>
-    <input class="glossary-search" type="search" placeholder="Поиск термина..." id="glossarySearch" oninput="filterGlossary()" autocomplete="off" enterkeyhint="search">
+    <form style="display:contents" role="none" autocomplete="off" onsubmit="return false"><input class="glossary-search" type="search" placeholder="Поиск термина..." id="glossarySearch" oninput="filterGlossary()" autocomplete="off" enterkeyhint="search"></form>
     <div class="page-filter" id="glossaryFilter" style="padding:0;border:none;flex-wrap:wrap;"></div>
   </div>
   <div class="glossary-empty" id="glossaryEmpty" role="status" hidden><span>Ничего не найдено.</span>
@@ -1287,7 +1287,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
   <div class="pwd-modal" role="dialog" aria-modal="true" aria-labelledby="pwdTitle">
     <h2 id="pwdTitle">Вход</h2>
     <p>Логин и пароль от твоего аккаунта YAHYA</p>
-    <label for="pwdEmail" class="sr-only">Логин (email)</label>
+    <form style="display:contents" onsubmit="return false"><label for="pwdEmail" class="sr-only">Логин (email)</label>
     <input class="pwd-input" type="email" id="pwdEmail" placeholder="логин (email)" autocomplete="username"
       style="letter-spacing:1px;font-size:14px;text-align:left;padding:12px 14px"
       onkeydown="if(event.key==='Enter')document.getElementById('pwdInput').focus();if(event.key==='Escape')closePwdModal()">
@@ -1296,8 +1296,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
       style="letter-spacing:3px;font-size:15px;text-align:left;padding:12px 14px;margin-top:8px"
       onkeydown="if(event.key==='Enter')checkPwd();if(event.key==='Escape')closePwdModal()">
     <div class="pwd-error" id="pwdError" style="margin-top:10px" role="alert"></div>
-    <button class="btn-pwd-enter" onclick="checkPwd()">Войти</button>
-    <button class="btn-pwd-cancel" onclick="closePwdModal()">Отмена</button>
+    <button type="button" class="btn-pwd-enter" onclick="checkPwd()">Войти</button>
+    <button type="button" class="btn-pwd-cancel" onclick="closePwdModal()">Отмена</button></form>
   </div>
 </div>
 
@@ -5646,7 +5646,7 @@ function renderTechniques() {
       <div class="tech-loginwall">
         <h2>🎓 Техники продаж</h2>
         <p>Внутренний учебный центр YAHYA. Войди в свой аккаунт, чтобы изучать темы и сдавать аттестацию.</p>
-        <div class="form-row">
+        <form style="display:contents" onsubmit="return false"><div class="form-row">
           <label for="techLoginEmail">Логин (email)</label>
           <input type="email" id="techLoginEmail" placeholder="example@yahya.local" autocomplete="username">
         </div>
@@ -5655,7 +5655,7 @@ function renderTechniques() {
           <input type="password" id="techLoginPwd" autocomplete="current-password" onkeydown="if(event.key==='Enter')techDoLogin()">
         </div>
         <div class="err" id="techLoginErr" role="alert"></div>
-        <button class="btn-save" onclick="techDoLogin()" style="width:100%">Войти</button>
+        <button type="button" class="btn-save" onclick="techDoLogin()" style="width:100%">Войти</button></form>
         <p style="margin-top:18px;font-size:12px">Нет логина? Попроси у руководителя филиала.</p>
       </div>
     `;
@@ -6914,7 +6914,7 @@ function renderProfile() {
       <div class="tech-loginwall">
         <h2>👤 Личный профиль</h2>
         <p>Здесь твой прогресс обучения и персональный QR-код продавца. Войди в свой аккаунт.</p>
-        <div class="form-row">
+        <form style="display:contents" onsubmit="return false"><div class="form-row">
           <label for="profLoginEmail">Логин (email)</label>
           <input type="email" id="profLoginEmail" placeholder="example@yahya.local" autocomplete="username">
         </div>
@@ -6923,7 +6923,7 @@ function renderProfile() {
           <input type="password" id="profLoginPwd" autocomplete="current-password" onkeydown="if(event.key==='Enter')profileDoLogin()">
         </div>
         <div class="err" id="profLoginErr" role="alert"></div>
-        <button class="btn-save" onclick="profileDoLogin()" style="width:100%">Войти</button>
+        <button type="button" class="btn-save" onclick="profileDoLogin()" style="width:100%">Войти</button></form>
         <p style="margin-top:18px;font-size:12px">Нет логина? Попроси у руководителя филиала.</p>
       </div>
     `;
@@ -9673,7 +9673,7 @@ function loginWallHTML(prefix, title, text) {
     <div class="tech-loginwall">
       <h2>${escHtml(title)}</h2>
       <p>${escHtml(text)}</p>
-      <div class="form-row">
+      <form style="display:contents" onsubmit="return false"><div class="form-row">
         <label for="${prefix}LoginEmail">Логин (email)</label>
         <input type="email" id="${prefix}LoginEmail" placeholder="example@yahya.local" autocomplete="username">
       </div>
@@ -9682,7 +9682,7 @@ function loginWallHTML(prefix, title, text) {
         <input type="password" id="${prefix}LoginPwd" autocomplete="current-password" onkeydown="if(event.key==='Enter')wallDoLogin('${prefix}')">
       </div>
       <div class="err" id="${prefix}LoginErr" role="alert"></div>
-      <button class="btn-save" onclick="wallDoLogin('${prefix}')" style="width:100%">Войти</button>
+      <button type="button" class="btn-save" onclick="wallDoLogin('${prefix}')" style="width:100%">Войти</button></form>
       <p style="margin-top:18px;font-size:12px">Нет логина? Попроси у руководителя филиала.</p>
     </div>`;
 }
