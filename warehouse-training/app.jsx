@@ -1,23 +1,98 @@
 // App orchestrator: loads catalog, routes screens, holds the product sheet.
+//
+// История браузера (кнопка «Назад» телефона): каждый экран и каждая открытая карточка —
+// своя запись history.pushState({ wh: { tab, sheet, csel, i } }). «Назад» сначала закрывает
+// карточку товара или калькулятор, потом возвращает на предыдущий экран приложения и только
+// потом уходит из раздела (в вики — на предыдущую страницу). Работает и в iframe вики,
+// и если открыть приложение отдельно.
+//   tab   — экран: home | guide | catalog | search | count
+//   sheet — открытая карточка товара (ключ part:n из catalog.json) или null
+//   csel  — открытый калькулятор «Как считать в 1С» (name из count-data.js) или null
+//   i     — номер записи от входа в приложение (0 — первая)
+const WH_itemKey = (it) => (it ? it.part + ":" + it.n : null);
+
 function App() {
   const [items, setItems] = React.useState(null);
-  const [tab, setTab] = React.useState(() => {
+  const [nav, setNav] = React.useState(() => {
+    const h = window.history.state && window.history.state.wh;
+    if (h && h.tab) return { tab: h.tab, sheet: null, csel: null };
     const t = localStorage.getItem("wh_tab");
-    return t && t !== "quiz" ? t : "home";
+    return { tab: t && t !== "quiz" ? t : "home", sheet: null, csel: null };
   });
+  const tab = nav.tab;
   const [part, setPart] = React.useState("posuda");
-  const [sheet, setSheet] = React.useState(null);
-  const [countPick, setCountPick] = React.useState(null);
   const isDesktop = window.useIsDesktop();
+  // зеркало наших записей истории: stack[i] — состояние записи i, depth — текущая запись
+  const depth = React.useRef(0);
+  const stack = React.useRef([]);
 
   React.useEffect(() => { window.WH.load().then(setItems).catch((e) => { console.error(e); setItems([]); }); }, []);
   React.useEffect(() => { localStorage.setItem("wh_tab", tab); }, [tab]);
 
-  const goTab = (t) => { setSheet(null); setTab(t); };
-  const openPart = (p) => { setPart(p); setSheet(null); setTab("catalog"); };
-  // из карточки товара — сразу в калькулятор «Как считать в 1С» для этой позиции
-  const openCount = (it) => { setSheet(null); setCountPick(it); setTab("count"); };
-  const countEl = (wide) => <Count wide={wide} onTab={goTab} pick={countPick} onPicked={() => setCountPick(null)} />;
+  React.useEffect(() => {
+    const h = window.history.state && window.history.state.wh;
+    depth.current = h && typeof h.i === "number" ? h.i : 0;
+    const st = { tab: nav.tab, sheet: null, csel: null, i: depth.current };
+    stack.current[depth.current] = st;
+    try { window.history.replaceState(Object.assign({}, window.history.state, { wh: st }), ""); } catch (e) {}
+    const onPop = (e) => {
+      const s = e.state && e.state.wh;
+      if (!s) { setNav((n) => ({ tab: n.tab, sheet: null, csel: null })); return; }
+      depth.current = typeof s.i === "number" ? s.i : 0;
+      stack.current[depth.current] = s;
+      setNav({ tab: s.tab || "home", sheet: s.sheet || null, csel: s.csel || null });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // новая запись истории (или замена текущей) — и показать её
+  const go = (next, replace) => {
+    const i = replace ? depth.current : depth.current + 1;
+    const st = { tab: next.tab, sheet: next.sheet || null, csel: next.csel || null, i };
+    try {
+      if (replace) window.history.replaceState(Object.assign({}, window.history.state, { wh: st }), "");
+      else window.history.pushState({ wh: st }, "");
+    } catch (e) {}
+    depth.current = i;
+    stack.current[i] = st;
+    stack.current.length = i + 1;
+    setNav({ tab: st.tab, sheet: st.sheet, csel: st.csel });
+  };
+  const cur = () => (window.history.state && window.history.state.wh) || null;
+
+  const goTab = (t) => {
+    if (nav.sheet || nav.csel) { go({ tab: t }); return; }
+    if (t === nav.tab) return;
+    // тот же экран, что на шаг раньше (стрелка в шапке → Главная) — шаг назад по истории, а не новая запись
+    const prev = stack.current[depth.current - 1];
+    if (prev && prev.tab === t && !prev.sheet && !prev.csel) { window.history.back(); return; }
+    go({ tab: t });
+  };
+  const openPart = (p) => { setPart(p); go({ tab: "catalog" }); };
+  const openSheet = (it) => { if (it) go({ tab: nav.tab, sheet: WH_itemKey(it) }); };
+  const closeSheet = () => {
+    const c = cur();
+    if (c && c.sheet) window.history.back();
+    else setNav((n) => ({ tab: n.tab, sheet: null, csel: n.csel }));
+  };
+  // из карточки товара — сразу в калькулятор «Как считать в 1С» для этой позиции:
+  // запись карточки заменяется экраном «Считать», поверх — запись калькулятора
+  const openCount = (it) => {
+    const c = window.WH_COUNT && window.WH_COUNT.byCatalog(it);
+    go({ tab: "count" }, true);
+    if (c) go({ tab: "count", csel: c.name });
+  };
+  const openCalc = (c) => { if (c) go({ tab: "count", csel: c.name }); };
+  const closeCalc = () => {
+    const c = cur();
+    if (c && c.csel) window.history.back();
+    else setNav((n) => ({ tab: n.tab, sheet: n.sheet, csel: null }));
+  };
+
+  const sheet = nav.sheet && items ? items.find((x) => WH_itemKey(x) === nav.sheet) || null : null;
+  const calc = nav.csel && window.WH_COUNT ? window.WH_COUNT.items.find((x) => x.name === nav.csel) || null : null;
+  const countEl = (wide) => <Count wide={wide} onTab={goTab} sel={calc} onSel={openCalc} onClose={closeCalc} />;
 
   if (!items) {
     return (
@@ -42,11 +117,11 @@ function App() {
             </div>
           )}
           {tab === "guide" && <Guide wide onTab={goTab} onPart={openPart} />}
-          {tab === "catalog" && <Catalog items={items} wide initialPart={part} onOpen={setSheet} onTab={goTab} />}
-          {tab === "search" && <Search items={items} wide onOpen={setSheet} onTab={goTab} />}
+          {tab === "catalog" && <Catalog items={items} wide initialPart={part} onOpen={openSheet} onTab={goTab} />}
+          {tab === "search" && <Search items={items} wide onOpen={openSheet} onTab={goTab} />}
           {tab === "count" && countEl(true)}
         </main>
-        {sheet && <ProductSheet it={sheet} desktop onClose={() => setSheet(null)} onCount={openCount} />}
+        {sheet && <ProductSheet key={nav.sheet} it={sheet} desktop onClose={closeSheet} onCount={openCount} />}
       </div>
     );
   }
@@ -59,12 +134,12 @@ function App() {
         </div>
       )}
       {tab === "guide" && <Guide onTab={goTab} onPart={openPart} />}
-      {tab === "catalog" && <Catalog items={items} initialPart={part} onOpen={setSheet} onTab={goTab} />}
-      {tab === "search" && <Search items={items} onOpen={setSheet} onTab={goTab} />}
+      {tab === "catalog" && <Catalog items={items} initialPart={part} onOpen={openSheet} onTab={goTab} />}
+      {tab === "search" && <Search items={items} onOpen={openSheet} onTab={goTab} />}
       {tab === "count" && countEl(false)}
 
       {showNav && <BottomNav tab={tab} onTab={goTab} />}
-      {sheet && <ProductSheet it={sheet} onClose={() => setSheet(null)} onCount={openCount} />}
+      {sheet && <ProductSheet key={nav.sheet} it={sheet} onClose={closeSheet} onCount={openCount} />}
     </div>
   );
 }

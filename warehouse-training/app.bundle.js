@@ -1,5 +1,6 @@
 // СОБРАНО build.sh из *.jsx (2026-12-24). Не править руками — правьте .jsx и пересоберите.
 // ---- ui.jsx ----
+const WH_missingIcons = {};
 function Icon({ name, size = 20, color, strokeWidth = 2, style }) {
   const ref = React.useRef(null);
   React.useEffect(() => {
@@ -8,6 +9,10 @@ function Icon({ name, size = 20, color, strokeWidth = 2, style }) {
     if (!L || !host) return;
     const pascal = name.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join("");
     const node = L.icons && (L.icons[pascal] || L.icons[name]) || L[pascal];
+    if (!node && !WH_missingIcons[name]) {
+      WH_missingIcons[name] = 1;
+      console.warn("\u0421\u043A\u043B\u0430\u0434 \u0425\u041E\u0417: \u043D\u0435\u0442 \u0438\u043A\u043E\u043D\u043A\u0438 \xAB" + name + "\xBB \u0432 vendor/lucide-icons.js");
+    }
     host.innerHTML = "";
     if (node && L.createElement) {
       const el = L.createElement(node);
@@ -830,23 +835,15 @@ function Search({ items, onOpen, onTab, wide }) {
 }
 window.Search = Search;
 // ---- Count.jsx ----
-function Count({ wide, onTab, pick, onPicked }) {
+function Count({ wide, onTab, sel, onSel, onClose }) {
   const C = window.WH_COUNT;
   const [doc, setDoc] = React.useState(() => localStorage.getItem("wh_count_doc") || "inv");
   const [q, setQ] = React.useState("");
   const [who, setWho] = React.useState("all");
-  const [sel, setSel] = React.useState(null);
   const isDesktop = window.useIsDesktop();
   React.useEffect(() => {
     localStorage.setItem("wh_count_doc", doc);
   }, [doc]);
-  React.useEffect(() => {
-    if (pick) {
-      const it = C.byCatalog(pick);
-      if (it) setSel(it);
-      if (onPicked) onPicked();
-    }
-  }, [pick]);
   const d = C.DOCS.find((x) => x.key === doc) || C.DOCS[0];
   const list = C.search(q).filter((it) => who === "all" || it.who === who || it.who === "\u0432\u0441\u0435");
   const groups = ["\u0423\u043F\u0430\u043A\u043E\u0432\u043A\u0430", "\u041F\u0440\u043E\u0447\u0435\u0435", "\u0421\u044B\u0440\u044C\u0451"].map((wh) => [wh, list.filter((it) => it.wh === wh)]).filter((g) => g[1].length);
@@ -878,7 +875,7 @@ function Count({ wide, onTab, pick, onPicked }) {
       "aria-label": "\u041F\u043E\u0438\u0441\u043A \u043F\u043E\u0437\u0438\u0446\u0438\u0438",
       style: { flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", color: "var(--cream)", fontFamily: "var(--font-sans)", fontSize: 16 }
     }
-  ), q && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setQ(""), "aria-label": "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C", style: { background: "none", border: "none", color: "var(--cream-mute)", cursor: "pointer", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(Icon, { name: "x", size: 18 }))), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10 } }, /* @__PURE__ */ React.createElement(Chip, { active: who === "all", onClick: () => setWho("all") }, "\u0412\u0441\u0435"), /* @__PURE__ */ React.createElement(Chip, { active: who === "\u0431\u0430\u0440", icon: "coffee", onClick: () => setWho("\u0431\u0430\u0440") }, "\u0411\u0430\u0440"), /* @__PURE__ */ React.createElement(Chip, { active: who === "\u043C\u0430\u0433\u0430\u0437\u0438\u043D", icon: "store", onClick: () => setWho("\u043C\u0430\u0433\u0430\u0437\u0438\u043D") }, "\u041C\u0430\u0433\u0430\u0437\u0438\u043D"))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 16px 0" } }, groups.length === 0 && /* @__PURE__ */ React.createElement("div", { style: { textAlign: "center", padding: "36px 20px", color: "var(--cream-mute)", fontSize: 14 } }, "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u0438. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 \u0434\u0440\u0443\u0433\u043E\u0435 \u0441\u043B\u043E\u0432\u043E \u2014 \xAB\u0441\u0442\u0430\u043A\u0430\u043D\xBB, \xAB\u043C\u043E\u043B\u043E\u043A\u043E\xBB, \xAB\u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438\xBB."), groups.map(([wh, arr]) => /* @__PURE__ */ React.createElement("div", { key: wh, style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { margin: "0 4px 9px" } }, "\u0421\u043A\u043B\u0430\u0434 ", wh, " \xB7 ", arr.length), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, arr.map((it) => /* @__PURE__ */ React.createElement(CountRow, { key: it.name, it, onOpen: () => setSel(it) })))))), /* @__PURE__ */ React.createElement("div", { className: "card", style: { margin: "22px 20px 0", padding: "13px 14px", display: "flex", gap: 11 } }, /* @__PURE__ */ React.createElement(Icon, { name: "info", size: 19, color: "var(--gold)", style: { marginTop: 1 } }), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.45 } }, "\u041A\u0430\u043A \u043F\u043E\u043D\u044F\u0442\u044C \u0435\u0434\u0438\u043D\u0438\u0446\u0443: \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u044F\u0434\u043E\u043C \u0441 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u043C \u0441\u0442\u043E\u0438\u0442 ", /* @__PURE__ */ React.createElement("b", { style: { color: "var(--cream)" } }, "\xAB\u0415\u0434.\xBB"), " \u2014 \u0448\u0442, \u043A\u0433, \u043B \u0438\u043B\u0438 \u043F\u0430\u0447\u043A\u0430. \u041F\u0438\u0448\u0438 \u0447\u0438\u0441\u043B\u043E \u0438\u043C\u0435\u043D\u043D\u043E \u0432 \u043D\u0435\u0439.")), /* @__PURE__ */ React.createElement("div", { style: { padding: "24px 20px 8px" } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { marginBottom: 10 } }, "\u0422\u0430\u043A \u043D\u0435 \u043F\u0438\u0448\u0435\u043C"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 8, gridTemplateColumns: wide ? "1fr 1fr" : "1fr" } }, C.MISTAKES.map((m, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "card", style: { padding: "12px 14px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11.5, color: "var(--cream-mute)", letterSpacing: ".06em", textTransform: "uppercase" } }, m.doc, " \xB7 ", m.item), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, marginTop: 7 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, fontWeight: 800, color: "var(--add)", textDecoration: "line-through" } }, m.wrong), /* @__PURE__ */ React.createElement(Icon, { name: "arrow-right", size: 16, color: "var(--cream-mute)" }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, fontWeight: 800, color: "var(--ok)" } }, m.right)), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-dim)", marginTop: 4 } }, m.why)))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: "var(--cream-mute)", lineHeight: 1.5, marginTop: 14 } }, "\u0424\u0430\u0441\u043E\u0432\u043A\u0438 \u0432\u0437\u044F\u0442\u044B \u0438\u0437 \u043E\u0442\u0433\u0440\u0443\u0437\u043E\u043A \u0441\u043A\u043B\u0430\u0434\u0430 \u0418\u0431\u0440\u0430\u0438\u043C\u043E\u0432\u0430 \u0437\u0430 2026 \u0433\u043E\u0434. \u0415\u0441\u043B\u0438 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043E\u043C\u0435\u043D\u044F\u043B\u0430\u0441\u044C \u0444\u0430\u0441\u043E\u0432\u043A\u0430 \u2014 \u0441\u043A\u0430\u0436\u0438 \u0443\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0449\u0435\u0439, \u043C\u044B \u043E\u0431\u043D\u043E\u0432\u0438\u043C.")), /* @__PURE__ */ React.createElement("div", { style: { height: 12 } }))), sel && /* @__PURE__ */ React.createElement(CountSheet, { it: sel, doc: d, desktop: isDesktop, onClose: () => setSel(null) }));
+  ), q && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setQ(""), "aria-label": "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C", style: { background: "none", border: "none", color: "var(--cream-mute)", cursor: "pointer", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(Icon, { name: "x", size: 18 }))), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10 } }, /* @__PURE__ */ React.createElement(Chip, { active: who === "all", onClick: () => setWho("all") }, "\u0412\u0441\u0435"), /* @__PURE__ */ React.createElement(Chip, { active: who === "\u0431\u0430\u0440", icon: "coffee", onClick: () => setWho("\u0431\u0430\u0440") }, "\u0411\u0430\u0440"), /* @__PURE__ */ React.createElement(Chip, { active: who === "\u043C\u0430\u0433\u0430\u0437\u0438\u043D", icon: "store", onClick: () => setWho("\u043C\u0430\u0433\u0430\u0437\u0438\u043D") }, "\u041C\u0430\u0433\u0430\u0437\u0438\u043D"))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 16px 0" } }, groups.length === 0 && /* @__PURE__ */ React.createElement("div", { style: { textAlign: "center", padding: "36px 20px", color: "var(--cream-mute)", fontSize: 14 } }, "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u0438. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 \u0434\u0440\u0443\u0433\u043E\u0435 \u0441\u043B\u043E\u0432\u043E \u2014 \xAB\u0441\u0442\u0430\u043A\u0430\u043D\xBB, \xAB\u043C\u043E\u043B\u043E\u043A\u043E\xBB, \xAB\u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438\xBB."), groups.map(([wh, arr]) => /* @__PURE__ */ React.createElement("div", { key: wh, style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { margin: "0 4px 9px" } }, "\u0421\u043A\u043B\u0430\u0434 ", wh, " \xB7 ", arr.length), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, arr.map((it) => /* @__PURE__ */ React.createElement(CountRow, { key: it.name, it, onOpen: () => onSel(it) })))))), /* @__PURE__ */ React.createElement("div", { className: "card", style: { margin: "22px 20px 0", padding: "13px 14px", display: "flex", gap: 11 } }, /* @__PURE__ */ React.createElement(Icon, { name: "info", size: 19, color: "var(--gold)", style: { marginTop: 1 } }), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13.5, color: "var(--cream-dim)", lineHeight: 1.45 } }, "\u041A\u0430\u043A \u043F\u043E\u043D\u044F\u0442\u044C \u0435\u0434\u0438\u043D\u0438\u0446\u0443: \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u044F\u0434\u043E\u043C \u0441 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u043C \u0441\u0442\u043E\u0438\u0442 ", /* @__PURE__ */ React.createElement("b", { style: { color: "var(--cream)" } }, "\xAB\u0415\u0434.\xBB"), " \u2014 \u0448\u0442, \u043A\u0433, \u043B \u0438\u043B\u0438 \u043F\u0430\u0447\u043A\u0430. \u041F\u0438\u0448\u0438 \u0447\u0438\u0441\u043B\u043E \u0438\u043C\u0435\u043D\u043D\u043E \u0432 \u043D\u0435\u0439.")), /* @__PURE__ */ React.createElement("div", { style: { padding: "24px 20px 8px" } }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow", style: { marginBottom: 10 } }, "\u0422\u0430\u043A \u043D\u0435 \u043F\u0438\u0448\u0435\u043C"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 8, gridTemplateColumns: wide ? "1fr 1fr" : "1fr" } }, C.MISTAKES.map((m, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "card", style: { padding: "12px 14px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11.5, color: "var(--cream-mute)", letterSpacing: ".06em", textTransform: "uppercase" } }, m.doc, " \xB7 ", m.item), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, marginTop: 7 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, fontWeight: 800, color: "var(--add)", textDecoration: "line-through" } }, m.wrong), /* @__PURE__ */ React.createElement(Icon, { name: "arrow-right", size: 16, color: "var(--cream-mute)" }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 18, fontWeight: 800, color: "var(--ok)" } }, m.right)), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cream-dim)", marginTop: 4 } }, m.why)))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: "var(--cream-mute)", lineHeight: 1.5, marginTop: 14 } }, "\u0424\u0430\u0441\u043E\u0432\u043A\u0438 \u0432\u0437\u044F\u0442\u044B \u0438\u0437 \u043E\u0442\u0433\u0440\u0443\u0437\u043E\u043A \u0441\u043A\u043B\u0430\u0434\u0430 \u0418\u0431\u0440\u0430\u0438\u043C\u043E\u0432\u0430 \u0437\u0430 2026 \u0433\u043E\u0434. \u0415\u0441\u043B\u0438 \u043D\u0430 \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043E\u043C\u0435\u043D\u044F\u043B\u0430\u0441\u044C \u0444\u0430\u0441\u043E\u0432\u043A\u0430 \u2014 \u0441\u043A\u0430\u0436\u0438 \u0443\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0449\u0435\u0439, \u043C\u044B \u043E\u0431\u043D\u043E\u0432\u0438\u043C.")), /* @__PURE__ */ React.createElement("div", { style: { height: 12 } }))), sel && /* @__PURE__ */ React.createElement(CountSheet, { key: sel.name, it: sel, doc: d, desktop: isDesktop, onClose }));
 }
 function CountThumb({ it, size, eager }) {
   const icon = it.wh === "\u0421\u044B\u0440\u044C\u0451" ? "milk" : it.wh === "\u0423\u043F\u0430\u043A\u043E\u0432\u043A\u0430" ? "package" : "spray-can";
@@ -1124,16 +1121,20 @@ function NumField({ title, sub, value, onChange, suffix }) {
 }
 window.Count = Count;
 // ---- app.jsx ----
+const WH_itemKey = (it) => it ? it.part + ":" + it.n : null;
 function App() {
   const [items, setItems] = React.useState(null);
-  const [tab, setTab] = React.useState(() => {
+  const [nav, setNav] = React.useState(() => {
+    const h = window.history.state && window.history.state.wh;
+    if (h && h.tab) return { tab: h.tab, sheet: null, csel: null };
     const t = localStorage.getItem("wh_tab");
-    return t && t !== "quiz" ? t : "home";
+    return { tab: t && t !== "quiz" ? t : "home", sheet: null, csel: null };
   });
+  const tab = nav.tab;
   const [part, setPart] = React.useState("posuda");
-  const [sheet, setSheet] = React.useState(null);
-  const [countPick, setCountPick] = React.useState(null);
   const isDesktop = window.useIsDesktop();
+  const depth = React.useRef(0);
+  const stack = React.useRef([]);
   React.useEffect(() => {
     window.WH.load().then(setItems).catch((e) => {
       console.error(e);
@@ -1143,28 +1144,90 @@ function App() {
   React.useEffect(() => {
     localStorage.setItem("wh_tab", tab);
   }, [tab]);
+  React.useEffect(() => {
+    const h = window.history.state && window.history.state.wh;
+    depth.current = h && typeof h.i === "number" ? h.i : 0;
+    const st = { tab: nav.tab, sheet: null, csel: null, i: depth.current };
+    stack.current[depth.current] = st;
+    try {
+      window.history.replaceState(Object.assign({}, window.history.state, { wh: st }), "");
+    } catch (e) {
+    }
+    const onPop = (e) => {
+      const s = e.state && e.state.wh;
+      if (!s) {
+        setNav((n) => ({ tab: n.tab, sheet: null, csel: null }));
+        return;
+      }
+      depth.current = typeof s.i === "number" ? s.i : 0;
+      stack.current[depth.current] = s;
+      setNav({ tab: s.tab || "home", sheet: s.sheet || null, csel: s.csel || null });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const go = (next, replace) => {
+    const i = replace ? depth.current : depth.current + 1;
+    const st = { tab: next.tab, sheet: next.sheet || null, csel: next.csel || null, i };
+    try {
+      if (replace) window.history.replaceState(Object.assign({}, window.history.state, { wh: st }), "");
+      else window.history.pushState({ wh: st }, "");
+    } catch (e) {
+    }
+    depth.current = i;
+    stack.current[i] = st;
+    stack.current.length = i + 1;
+    setNav({ tab: st.tab, sheet: st.sheet, csel: st.csel });
+  };
+  const cur = () => window.history.state && window.history.state.wh || null;
   const goTab = (t) => {
-    setSheet(null);
-    setTab(t);
+    if (nav.sheet || nav.csel) {
+      go({ tab: t });
+      return;
+    }
+    if (t === nav.tab) return;
+    const prev = stack.current[depth.current - 1];
+    if (prev && prev.tab === t && !prev.sheet && !prev.csel) {
+      window.history.back();
+      return;
+    }
+    go({ tab: t });
   };
   const openPart = (p) => {
     setPart(p);
-    setSheet(null);
-    setTab("catalog");
+    go({ tab: "catalog" });
+  };
+  const openSheet = (it) => {
+    if (it) go({ tab: nav.tab, sheet: WH_itemKey(it) });
+  };
+  const closeSheet = () => {
+    const c = cur();
+    if (c && c.sheet) window.history.back();
+    else setNav((n) => ({ tab: n.tab, sheet: null, csel: n.csel }));
   };
   const openCount = (it) => {
-    setSheet(null);
-    setCountPick(it);
-    setTab("count");
+    const c = window.WH_COUNT && window.WH_COUNT.byCatalog(it);
+    go({ tab: "count" }, true);
+    if (c) go({ tab: "count", csel: c.name });
   };
-  const countEl = (wide) => /* @__PURE__ */ React.createElement(Count, { wide, onTab: goTab, pick: countPick, onPicked: () => setCountPick(null) });
+  const openCalc = (c) => {
+    if (c) go({ tab: "count", csel: c.name });
+  };
+  const closeCalc = () => {
+    const c = cur();
+    if (c && c.csel) window.history.back();
+    else setNav((n) => ({ tab: n.tab, sheet: n.sheet, csel: null }));
+  };
+  const sheet = nav.sheet && items ? items.find((x) => WH_itemKey(x) === nav.sheet) || null : null;
+  const calc = nav.csel && window.WH_COUNT ? window.WH_COUNT.items.find((x) => x.name === nav.csel) || null : null;
+  const countEl = (wide) => /* @__PURE__ */ React.createElement(Count, { wide, onTab: goTab, sel: calc, onSel: openCalc, onClose: closeCalc });
   if (!items) {
     return /* @__PURE__ */ React.createElement("div", { style: { flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, color: "var(--cream-mute)" } }, /* @__PURE__ */ React.createElement("img", { src: "./assets/logos/yahya-logo-gold.png", alt: "YAHYA", style: { height: 30, opacity: 0.9 } }), /* @__PURE__ */ React.createElement("div", { style: { width: 26, height: 26, border: "3px solid var(--choc-600)", borderTopColor: "var(--gold)", borderRadius: 999, animation: "spin 0.8s linear infinite" } }), /* @__PURE__ */ React.createElement("style", null, "@keyframes spin{to{transform:rotate(360deg)}}"));
   }
   const showNav = tab === "home" || tab === "catalog" || tab === "search" || tab === "count";
   if (isDesktop) {
-    return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", minHeight: 0, position: "relative" } }, /* @__PURE__ */ React.createElement(Sidebar, { tab, onTab: goTab }), /* @__PURE__ */ React.createElement("main", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, wide: true, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { wide: true, onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, wide: true, initialPart: part, onOpen: setSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, wide: true, onOpen: setSheet, onTab: goTab }), tab === "count" && countEl(true)), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { it: sheet, desktop: true, onClose: () => setSheet(null), onCount: openCount }));
+    return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", minHeight: 0, position: "relative" } }, /* @__PURE__ */ React.createElement(Sidebar, { tab, onTab: goTab }), /* @__PURE__ */ React.createElement("main", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, wide: true, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { wide: true, onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, wide: true, initialPart: part, onOpen: openSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, wide: true, onOpen: openSheet, onTab: goTab }), tab === "count" && countEl(true)), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { key: nav.sheet, it: sheet, desktop: true, onClose: closeSheet, onCount: openCount }));
   }
-  return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", flexDirection: "column", position: "relative", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, initialPart: part, onOpen: setSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, onOpen: setSheet, onTab: goTab }), tab === "count" && countEl(false), showNav && /* @__PURE__ */ React.createElement(BottomNav, { tab, onTab: goTab }), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { it: sheet, onClose: () => setSheet(null), onCount: openCount }));
+  return /* @__PURE__ */ React.createElement("div", { style: { height: "100%", display: "flex", flexDirection: "column", position: "relative", minHeight: 0 } }, tab === "home" && /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement(Home, { items, onTab: goTab, onPart: openPart, onSearch: () => goTab("search") })), tab === "guide" && /* @__PURE__ */ React.createElement(Guide, { onTab: goTab, onPart: openPart }), tab === "catalog" && /* @__PURE__ */ React.createElement(Catalog, { items, initialPart: part, onOpen: openSheet, onTab: goTab }), tab === "search" && /* @__PURE__ */ React.createElement(Search, { items, onOpen: openSheet, onTab: goTab }), tab === "count" && countEl(false), showNav && /* @__PURE__ */ React.createElement(BottomNav, { tab, onTab: goTab }), sheet && /* @__PURE__ */ React.createElement(ProductSheet, { key: nav.sheet, it: sheet, onClose: closeSheet, onCount: openCount }));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));

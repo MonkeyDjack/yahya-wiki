@@ -1,19 +1,16 @@
 // «Как считать в 1С»: калькулятор рукавов, блоков и пачек для документов,
 // которые точка пишет сама (перемещение, возврат, списание, контрольная).
 // Данные — window.WH_COUNT (count-data.js).
-function Count({ wide, onTab, pick, onPicked }) {
+// Открытый калькулятор (sel) хранит App — он же пишет его в историю браузера,
+// чтобы кнопка «Назад» телефона сначала закрывала калькулятор (см. app.jsx).
+function Count({ wide, onTab, sel, onSel, onClose }) {
   const C = window.WH_COUNT;
   const [doc, setDoc] = React.useState(() => localStorage.getItem("wh_count_doc") || "inv");
   const [q, setQ] = React.useState("");
   const [who, setWho] = React.useState("all");
-  const [sel, setSel] = React.useState(null);
   const isDesktop = window.useIsDesktop();
 
   React.useEffect(() => { localStorage.setItem("wh_count_doc", doc); }, [doc]);
-  // открыть калькулятор сразу, если пришли из карточки товара
-  React.useEffect(() => {
-    if (pick) { const it = C.byCatalog(pick); if (it) setSel(it); if (onPicked) onPicked(); }
-  }, [pick]);
 
   const d = C.DOCS.find((x) => x.key === doc) || C.DOCS[0];
   const list = C.search(q).filter((it) => who === "all" || it.who === who || it.who === "все");
@@ -79,7 +76,7 @@ function Count({ wide, onTab, pick, onPicked }) {
               <div key={wh} style={{ marginTop: 14 }}>
                 <div className="eyebrow" style={{ margin: "0 4px 9px" }}>Склад {wh} · {arr.length}</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  {arr.map((it) => <CountRow key={it.name} it={it} onOpen={() => setSel(it)} />)}
+                  {arr.map((it) => <CountRow key={it.name} it={it} onOpen={() => onSel(it)} />)}
                 </div>
               </div>
             ))}
@@ -116,7 +113,7 @@ function Count({ wide, onTab, pick, onPicked }) {
           <div style={{ height: 12 }} />
         </div>
       </div>
-      {sel && <CountSheet it={sel} doc={d} desktop={isDesktop} onClose={() => setSel(null)} />}
+      {sel && <CountSheet key={sel.name} it={sel} doc={d} desktop={isDesktop} onClose={onClose} />}
     </div>
   );
 }

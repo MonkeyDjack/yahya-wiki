@@ -233,27 +233,66 @@
   });
   window.addEventListener('resize', function () { if (window.innerWidth > 768) closeSheet(); });
 
-  /* ── Фото на тёмном фоне: полноформатная подложка вместо «тёмного прямоугольника» на креме ── */
+  /* ── Фото на тёмном фоне: полноформатная подложка вместо «тёмного прямоугольника» на креме ──
+     Проба — второй запрос той же картинки в режиме CORS (у основного <img> crossorigin нет
+     намеренно: часть хостов без CORS не отдала бы фото вовсе). Чтобы не качать каждое фото
+     дважды при каждом открытии, результат запоминается в localStorage по адресу фото
+     (на 30 дней), а сама проба идёт в простое браузера (requestIdleCallback). */
+  var DARK_KEY = 'yahya.photoDark.v1', DARK_TTL = 30 * 864e5, DARK_MAX = 800;
+  var darkCache = null, darkSaveTimer = null;
+  function darkStore() {
+    if (darkCache) return darkCache;
+    try {
+      var s = JSON.parse(localStorage.getItem(DARK_KEY) || 'null');
+      if (s && s.m && Date.now() - (s.t || 0) < DARK_TTL) darkCache = s;
+    } catch (e) {}
+    if (!darkCache) darkCache = { t: Date.now(), m: {} };
+    return darkCache;
+  }
+  function darkRemember(src, dark) {
+    var s = darkStore();
+    if (Object.keys(s.m).length >= DARK_MAX) { s.m = {}; s.t = Date.now(); }
+    s.m[src] = dark ? 1 : 0;
+    clearTimeout(darkSaveTimer);
+    darkSaveTimer = setTimeout(function () { try { localStorage.setItem(DARK_KEY, JSON.stringify(s)); } catch (e) {} }, 1500);
+  }
+  var idle = window.requestIdleCallback
+    ? function (f) { window.requestIdleCallback(f, { timeout: 4000 }); }
+    : function (f) { setTimeout(f, 300); };
   function probeDark(img) {
     var area = img.closest && img.closest('.card-img-area');
     if (!area || area.dataset.probed) return;
     area.dataset.probed = '1';
-    var p = new Image();
-    p.crossOrigin = 'anonymous';
-    p.onload = function () {
-      try {
-        var c = document.createElement('canvas'); c.width = 16; c.height = 12;
-        var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(p, 0, 0, 16, 12);
-        var all = x.getImageData(0, 0, 16, 12).data;
-        var pts = [[0, 0], [15, 0], [0, 11], [15, 11]], lum = 0, opaque = 0;
-        pts.forEach(function (q) {
-          var i = (q[1] * 16 + q[0]) * 4, d = [all[i], all[i + 1], all[i + 2], all[i + 3]];
-          if (d[3] > 200) { opaque++; lum += 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]; }
-        });
-        if (opaque >= 3 && lum / opaque < 80) area.classList.add('is-dark');
-      } catch (e) { /* CORS закрыт — оставляем крем */ }
-    };
-    p.src = img.currentSrc || img.src;
+    var src = img.currentSrc || img.src;
+    if (!src || src.indexOf('data:') === 0) return;
+    var m = darkStore().m;
+    if (Object.prototype.hasOwnProperty.call(m, src)) {   // уже проверяли — без второго запроса
+      if (m[src] === 1) area.classList.add('is-dark');
+      return;
+    }
+    idle(function () {
+      var p = new Image();
+      p.crossOrigin = 'anonymous';
+      p.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = 16; c.height = 12;
+          var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(p, 0, 0, 16, 12);
+          var all = x.getImageData(0, 0, 16, 12).data;
+          var pts = [[0, 0], [15, 0], [0, 11], [15, 11]], lum = 0, opaque = 0;
+          pts.forEach(function (q) {
+            var i = (q[1] * 16 + q[0]) * 4, d = [all[i], all[i + 1], all[i + 2], all[i + 3]];
+            if (d[3] > 200) { opaque++; lum += 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]; }
+          });
+          var dark = opaque >= 3 && lum / opaque < 80;
+          darkRemember(src, dark);
+          if (dark && area.isConnected) area.classList.add('is-dark');
+        } catch (e) { darkRemember(src, false); /* CORS закрыт — оставляем крем */ }
+      };
+      // Хост без CORS — фото не прочитать; запоминаем «светлое», чтобы не пробовать каждый раз.
+      // Без сети не запоминаем: это не ответ хоста.
+      p.onerror = function () { if (navigator.onLine !== false) darkRemember(src, false); };
+      p.src = src;
+    });
   }
   document.addEventListener('load', function (e) {
     if (e.target && e.target.tagName === 'IMG') probeDark(e.target);
@@ -273,9 +312,52 @@
     });
   }
 
+  /* ── Телефон: кнопка «↑ Поиск» в каталоге (аудит 2026-12, UX-2) ──
+     Каталог на телефоне — сотни карточек одной колонкой, шапка и поиск не липкие.
+     После прокрутки на два экрана внизу слева появляется кнопка: наверх и курсор в поиск. */
+  function initToSearch() {
+    if (document.getElementById('toSearchBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'toSearchBtn';
+    btn.className = 'to-search-btn';
+    btn.textContent = '↑ Поиск';
+    btn.setAttribute('aria-label', 'Наверх, к поиску по продуктам');
+    btn.hidden = true;
+    document.body.appendChild(btn);
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : { matches: false };
+    var ticking = false, quietUntil = 0;   // пока едем наверх — кнопку не показываем
+    function update() {
+      ticking = false;
+      var page = document.getElementById('page-products');
+      var on = !!(mq.matches && page && page.classList.contains('active') && window.scrollY > 2 * window.innerHeight) &&
+        Date.now() > quietUntil;
+      if (btn.hidden === on) btn.hidden = !on;
+    }
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      (window.requestAnimationFrame || setTimeout)(update);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('popstate', schedule);
+    document.addEventListener('click', schedule, true);   // смена вкладки — без прокрутки
+    btn.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      quietUntil = Date.now() + 1500;
+      try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      var inp = document.getElementById('productSearch');
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+      btn.hidden = true;
+    });
+    update();
+  }
+
   function init() {
     walk(document.body);
     initPrinciples();
+    initToSearch();
     new MutationObserver(function (list) {
       list.forEach(function (r) {
         if (r.type === 'characterData') { if (QUICK.test(r.target.nodeValue || '')) queue(r.target); }

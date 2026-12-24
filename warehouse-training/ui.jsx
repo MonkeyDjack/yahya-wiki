@@ -1,6 +1,9 @@
 // Shared UI primitives for the warehouse-training app.
 
 // ---- Icon: builds a real Lucide SVG imperatively (stable across re-renders) ----
+// window.lucide — не вся библиотека, а vendor/lucide-icons.js: только иконки, которые есть в коде.
+// Новая иконка в *.jsx / data.js / count-data.js → пересоберите vendor/lucide-icons.js (см. vendor/README.md).
+const WH_missingIcons = {};
 function Icon({ name, size = 20, color, strokeWidth = 2, style }) {
   const ref = React.useRef(null);
   React.useEffect(() => {
@@ -9,6 +12,7 @@ function Icon({ name, size = 20, color, strokeWidth = 2, style }) {
     if (!L || !host) return;
     const pascal = name.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join("");
     const node = (L.icons && (L.icons[pascal] || L.icons[name])) || L[pascal];
+    if (!node && !WH_missingIcons[name]) { WH_missingIcons[name] = 1; console.warn("Склад ХОЗ: нет иконки «" + name + "» в vendor/lucide-icons.js"); }
     host.innerHTML = "";
     if (node && L.createElement) {
       const el = L.createElement(node);

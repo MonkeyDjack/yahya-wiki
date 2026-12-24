@@ -1,0 +1,4 @@
+# Сторонние библиотеки храним байт в байт: у тега script стоит integrity (sha384),
+# и замена переводов строк git'ом (core.autocrlf) сломала бы проверку хеша.
+assets/vendor/** -text
+warehouse-training/vendor/** -text

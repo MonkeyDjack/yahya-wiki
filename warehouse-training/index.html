@@ -105,13 +105,14 @@
     </svg>
   </template>
 
-  <!-- Production-сборки React и иконки lucide с закреплённой версией (раньше: development + @latest).
-       JSX собран заранее в app.bundle.js (sh build.sh) — Babel в браузере больше не нужен. -->
-  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/lucide@1.52.0/dist/umd/lucide.min.js" integrity="sha384-SSRIJfpvnhji4rCcULgpNXRJjQ9P/odU9OaWxSumsZiokvJ7zAu4PGQVWyWxTG3u" crossorigin="anonymous"></script>
+  <!-- React 18.3.1 (production UMD) — локальные копии, байт в байт как на unpkg (integrity тот же): чужой CDN не нужен.
+       Иконки — не вся библиотека lucide (~450 КБ), а только нужные: vendor/lucide-icons.js (~8 КБ, см. vendor/README.md).
+       JSX собран заранее в app.bundle.js (sh build.sh) — Babel в браузере не нужен. -->
+  <script src="./vendor/react-18.3.1.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+  <script src="./vendor/react-dom-18.3.1.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+  <script src="./vendor/lucide-icons.js?v=20261224c"></script>
   <script src="data.js?v=20261224"></script>
-  <script src="count-data.js?v=20261224b"></script>
-  <script src="app.bundle.js?v=20261224b"></script>
+  <script src="count-data.js?v=20261224c"></script>
+  <script src="app.bundle.js?v=20261224c"></script>
 </body>
 </html>

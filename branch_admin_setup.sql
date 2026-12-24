@@ -1,4 +1,6 @@
 -- ВНИМАНИЕ: разовый перевод 15.08.2026. Повторный запуск снова выдаст роль branch_admin по фамилиям — не запускать без сверки состава.
+-- Фамилии сотрудников заменены заглушками <ФАМИЛИЯ_…> (24.12.2026, репозиторий публичный).
+-- Настоящие значения — у владельца; перед запуском подставить их вместо заглушек.
 -- =====================================================================
 -- ПЕРЕВОД АДМИНИСТРАТОРОВ ТОЧЕК В РОЛЬ branch_admin
 -- Запускать ПОСЛЕ branch_admin_migration.sql, в SQL Editor.
@@ -15,14 +17,14 @@
 -- ШАГ 1. Посмотреть, кого мы собираемся трогать
 -- ---------------------------------------------------------------------
 -- Выполнить отдельно и глазами проверить, что нашёлся ровно тот человек.
--- Фамилии сверяем осторожно: в базе есть «Костёрный» и «Костерный» (е/ё),
--- а также однофамильцы — Эсембаева Алия и Эсембаева Альбина.
+-- Фамилии сверяем осторожно: одна фамилия встречается в базе и с «ё», и с «е»,
+-- а также есть однофамильцы.
 select id, full_name, role, branch, coalesce(nullif(btrim(qr_id), ''), '(нет QR)') as qr
   from public.profiles
- where full_name ilike '%Костёрн%' or full_name ilike '%Костерн%'
-    or full_name ilike '%Абдулаева%'
-    or full_name ilike '%Исаев%'
-    or full_name ilike '%Ушурова%'
+ where full_name ilike '%<ФАМИЛИЯ_1_С_Ё>%' or full_name ilike '%<ФАМИЛИЯ_1_С_Е>%'
+    or full_name ilike '%<ФАМИЛИЯ_2>%'
+    or full_name ilike '%<ФАМИЛИЯ_3>%'
+    or full_name ilike '%<ФАМИЛИЯ_4>%'
  order by full_name;
 
 -- ---------------------------------------------------------------------
@@ -39,19 +41,19 @@ declare
 begin
   for target in
     select * from (values
-      ('%Костёрн%',   'АЭРОПОРТ'),
-      ('%Абдулаева%', 'ЭРКИНДИК'),
-      ('%Исаев%',     'ЦУМ'),
-      ('%Ушурова%',   'АЗИЯ МОЛЛ')
+      ('%<ФАМИЛИЯ_1_С_Ё>%', 'АЭРОПОРТ'),
+      ('%<ФАМИЛИЯ_2>%',     'ЭРКИНДИК'),
+      ('%<ФАМИЛИЯ_3>%',     'ЦУМ'),
+      ('%<ФАМИЛИЯ_4>%',     'АЗИЯ МОЛЛ')
     ) as t(pattern, branch)
   loop
     select count(*) into cnt from public.profiles p where p.full_name ilike target.pattern;
 
-    if cnt = 0 and target.pattern = '%Костёрн%' then
+    if cnt = 0 and target.pattern = '%<ФАМИЛИЯ_1_С_Ё>%' then
       -- «ё» в базе может быть записана как «е» — пробуем второй вариант
-      select count(*) into cnt from public.profiles p where p.full_name ilike '%Костерн%';
+      select count(*) into cnt from public.profiles p where p.full_name ilike '%<ФАМИЛИЯ_1_С_Е>%';
       if cnt = 1 then
-        select p.id into hit from public.profiles p where p.full_name ilike '%Костерн%';
+        select p.id into hit from public.profiles p where p.full_name ilike '%<ФАМИЛИЯ_1_С_Е>%';
         update public.profiles
            set role = 'branch_admin', branch = target.branch, updated_at = now()
          where id = hit;

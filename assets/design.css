@@ -358,3 +358,26 @@ body:has(#pwdOverlay.active){overflow:hidden;}
 /* учебные темы: золото на фоне страницы — светлым токеном (контраст 4.5:1+) */
 .tech-topic-view .num-big,.tech-section h3,.tech-example-label{color:var(--text-on-page-accent);}
 .scripts-trainer-badge{color:var(--text-heading);}
+
+/* Аудит 2026-12 (2) */
+/* телефон: самый мелкий текст навигации, фильтров и тегов — 12px (UX-16);
+   --fs-xs берут вкладки, пилюли категорий и фильтров, теги вкуса и поводов, бейджи */
+@media(max-width:768px){
+  :root{--fs-xs:12px;}
+  .page-tab,.section-tab,.section-tab .section-count,.scripts-stage-nav-btn,.subnav-btn{font-size:12px;}
+}
+/* 600–768px (планшет, телефон боком): каталог в две колонки вместо одной (UX-12) */
+@media(min-width:600px) and (max-width:768px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* телефон: кнопка «↑ Поиск» в каталоге (создаёт design.js) — внизу слева; FAB редактора — справа (UX-2) */
+.to-search-btn{display:none;}
+@media(max-width:768px){
+  .to-search-btn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:900;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;
+    border:1px solid var(--accent);border-radius:var(--radius-pill);background:var(--accent);color:var(--text-on-accent);
+    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;box-shadow:var(--shadow-lg);cursor:pointer;}
+  .to-search-btn[hidden],body.sheet-open .to-search-btn{display:none;}
+  .to-search-btn:focus-visible{outline:2px solid var(--accent-hover);outline-offset:3px;}
+}
+@media print{.to-search-btn{display:none!important;}}

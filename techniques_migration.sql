@@ -178,7 +178,7 @@ create trigger on_auth_user_created
 insert into public.profiles (id, full_name, role)
 select id, coalesce(raw_user_meta_data->>'full_name', email), 'admin'
 from auth.users
-where email = 'muhitdin.yahya@gmail.com'
+where email = '<email владельца>'  -- настоящий адрес — у владельца (в репозитории не храним)
 on conflict (id) do update set role = 'admin', updated_at = now();
 
 -- Проверка результата:
