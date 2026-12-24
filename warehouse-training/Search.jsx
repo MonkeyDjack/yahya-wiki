@@ -20,9 +20,9 @@ function Search({ items, onOpen, onTab, wide }) {
         <div style={{ display: "flex", alignItems: "center", gap: 10, background: "var(--choc-800)",
           border: "1px solid var(--line-strong)", borderRadius: 14, padding: "12px 14px" }}>
           <Icon name="search" size={19} color="var(--gold)" />
-          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Название или код…"
+          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Название или код…" aria-label="Поиск по складу"
             style={{ flex: 1, background: "none", border: "none", outline: "none", color: "var(--cream)",
-              fontFamily: "var(--font-sans)", fontSize: 15.5 }} />
+              fontFamily: "var(--font-sans)", fontSize: 16 }} />
           {q && <button onClick={() => setQ("")} aria-label="Очистить" style={{ background: "none", border: "none", color: "var(--cream-mute)", cursor: "pointer", display: "inline-flex" }}><Icon name="x" size={18} /></button>}
         </div>
       </div>

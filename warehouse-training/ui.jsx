@@ -212,4 +212,29 @@ function Sidebar({ tab, onTab }) {
   );
 }
 
-Object.assign(window, { Icon, RecBadge, RegBadge, Chip, Btn, TopBar, BottomNav, Sidebar, useIsDesktop });
+// ---- Копирование в буфер: промис true — скопировалось, false — нет ----
+// Clipboard API есть не везде (встроенные браузеры мессенджеров) и может отказать —
+// тогда пробуем старый способ через скрытое поле. «Скопировано» показываем только при true.
+function WH_copyText(text) {
+  text = String(text);
+  const legacy = () => {
+    try {
+      const prev = document.activeElement;
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0"; ta.style.fontSize = "16px";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (prev && prev.focus) { try { prev.focus({ preventScroll: true }); } catch (e) {} }
+      return !!ok;
+    } catch (e) { return false; }
+  };
+  const api = navigator.clipboard && navigator.clipboard.writeText
+    ? navigator.clipboard.writeText(text).then(() => true, () => false)
+    : Promise.resolve(false);
+  return api.then((ok) => ok || legacy());
+}
+
+Object.assign(window, { Icon, RecBadge, RegBadge, Chip, Btn, TopBar, BottomNav, Sidebar, useIsDesktop, WH_copyText });

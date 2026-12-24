@@ -11,3 +11,7 @@ __pycache__/
 techniques_seed.js
 techniques_seed.json
 yahya_wiki_import.json
+
+# Локальное — не для публичного репозитория
+.claude/
+*.xlsx

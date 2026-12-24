@@ -344,3 +344,14 @@ body.sheet-open{overflow:hidden;}
 /* Девиз «гости, а не клиенты» — всегда виден в Скриптах и «Моём старте» */
 .guest-motto{margin-top:12px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(var(--rgb-gold-500),.08);border-radius:0 8px 8px 0;color:var(--text-heading);font-size:15px;line-height:1.5;max-width:62ch;}
 .my-start .guest-motto{margin:0 0 12px;}
+
+/* Аудит 2026-12 */
+/* кнопки наследуют Montserrat (по умолчанию <button> берёт системный шрифт) */
+button{font-family:inherit;}
+/* телефон: браузер не раскладывает карточки за экраном — каталог отзывается быстрее */
+@media(max-width:768px){.card-wrap{content-visibility:auto;contain-intrinsic-block-size:auto 640px;}}
+/* кнопка профиля в шапке: зона нажатия 40px (overflow:hidden срезает общую ::after-зону) */
+@media(max-width:420px){#headerUserBtn{min-height:40px;padding-top:0;padding-bottom:0;line-height:38px;}}
+@media(max-width:420px){.tech-userbar{flex-wrap:wrap;}}
+/* окно входа открыто — страница под ним не прокручивается */
+body:has(#pwdOverlay.active){overflow:hidden;}

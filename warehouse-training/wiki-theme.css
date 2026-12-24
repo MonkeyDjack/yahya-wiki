@@ -38,3 +38,5 @@ body { background: var(--choc-600) !important; }               /* фон стр�
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+/* кнопки и поля наследуют Montserrat, а не системный шрифт */
+button, input, select, textarea { font-family: inherit; }

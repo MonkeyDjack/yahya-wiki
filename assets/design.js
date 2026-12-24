@@ -152,7 +152,7 @@
   }
 
   /* ── Шторка (оборот карточки на мобильном) ── */
-  var sheetEl = null, lastFocus = null;
+  var sheetEl = null, lastFocus = null, inerted = [];
   function buildSheet() {
     var ov = document.createElement('div');
     ov.className = 'sheet-overlay';
@@ -207,18 +207,27 @@
     walk(sheetEl);
     document.body.classList.add('sheet-open');
     sheetEl.classList.add('active');
+    sheetEl.removeAttribute('inert'); sheetEl.removeAttribute('aria-hidden');
+    inerted = [].filter.call(document.body.children, function (el) { return el !== sheetEl && !el.hasAttribute('inert') && el.tagName !== 'SCRIPT' && el.id !== 'toast'; });
+    inerted.forEach(function (el) { el.setAttribute('inert', ''); });
+    // системная «Назад» на телефоне закрывает шторку, а не переключает вкладку под ней
+    try { if (!(history.state && history.state.sheet)) history.pushState(Object.assign({}, history.state, { sheet: true }), '', location.href); } catch (e) {}
     setTimeout(function () { var c = sheetEl.querySelector('.sheet-close'); if (c) c.focus({ preventScroll: true }); }, 50);
   };
-  function closeSheet() {
+  function closeSheet(fromHistory) {
     if (!sheetEl || !sheetEl.classList.contains('active')) return;
     sheetEl.classList.remove('active');
     document.body.classList.remove('sheet-open');
+    inerted.forEach(function (el) { el.removeAttribute('inert'); }); inerted = [];
+    sheetEl.setAttribute('inert', ''); sheetEl.setAttribute('aria-hidden', 'true');
+    if (fromHistory !== true && history.state && history.state.sheet) { try { history.back(); } catch (e) {} }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
+  window.addEventListener('popstate', function () { closeSheet(true); });
   window.closeCardSheet = closeSheet;
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeSheet();
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card-wrap')) {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.defaultPrevented && e.target.classList && e.target.classList.contains('card-wrap')) {
       e.preventDefault(); e.target.click();
     }
   });
@@ -234,10 +243,11 @@
     p.onload = function () {
       try {
         var c = document.createElement('canvas'); c.width = 16; c.height = 12;
-        var x = c.getContext('2d'); x.drawImage(p, 0, 0, 16, 12);
+        var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(p, 0, 0, 16, 12);
+        var all = x.getImageData(0, 0, 16, 12).data;
         var pts = [[0, 0], [15, 0], [0, 11], [15, 11]], lum = 0, opaque = 0;
         pts.forEach(function (q) {
-          var d = x.getImageData(q[0], q[1], 1, 1).data;
+          var i = (q[1] * 16 + q[0]) * 4, d = [all[i], all[i + 1], all[i + 2], all[i + 3]];
           if (d[3] > 200) { opaque++; lum += 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]; }
         });
         if (opaque >= 3 && lum / opaque < 80) area.classList.add('is-dark');

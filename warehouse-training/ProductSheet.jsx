@@ -1,16 +1,18 @@
 // Product sheet — the core "how to order" screen, slides up over the app.
 function ProductSheet({ it, onClose, desktop, onCount }) {
   const [copied, setCopied] = React.useState(false);
+  const [copyFail, setCopyFail] = React.useState(false);
   const mounted = React.useRef(false);
   const [show, setShow] = React.useState(false);
   React.useEffect(() => { const t = setTimeout(() => setShow(true), 10); return () => clearTimeout(t); }, []);
 
   if (!it) return null;
+  // «Скопировано» — только если правда скопировалось; иначе просим выделить вручную
   const copy = () => {
-    const text = it.title;
-    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
-    else done();
+    window.WH_copyText(it.title).then((ok) => {
+      if (ok) { setCopyFail(false); setCopied(true); setTimeout(() => setCopied(false), 1600); }
+      else { setCopied(false); setCopyFail(true); setTimeout(() => setCopyFail(false), 3500); }
+    });
   };
   const close = () => { setShow(false); setTimeout(onClose, 240); };
 
@@ -79,10 +81,10 @@ function ProductSheet({ it, onClose, desktop, onCount }) {
                 <span style={{ fontSize: 12, color: "var(--cream-mute)" }}>{it.code ? "код …" + it.code : "код уточняется"}{it.draft && it.draft !== it.title ? " · «" + it.draft + "»" : ""}</span>
               </div>
               <button onClick={copy} style={{ marginTop: 12, width: "100%", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-                background: copied ? "rgba(159,192,106,0.18)" : "var(--gold)", color: copied ? "var(--ok)" : "var(--choc-900)",
+                background: copied ? "rgba(159,192,106,0.18)" : copyFail ? "rgba(224,177,90,0.18)" : "var(--gold)", color: copied ? "var(--ok)" : copyFail ? "var(--warn)" : "var(--choc-900)",
                 border: "none", borderRadius: 11, padding: "12px", fontWeight: 700, fontSize: 13, letterSpacing: ".06em",
                 textTransform: "uppercase", cursor: "pointer", transition: "background .2s ease" }}>
-                <Icon name={copied ? "check" : "copy"} size={16} />{copied ? "Скопировано" : "Скопировать название"}
+                <Icon name={copied ? "check" : copyFail ? "x" : "copy"} size={16} />{copied ? "Скопировано" : copyFail ? "Не скопировалось — выдели вручную" : "Скопировать название"}
               </button>
             </div>
 

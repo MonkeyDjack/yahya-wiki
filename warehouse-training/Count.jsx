@@ -58,7 +58,7 @@ function Count({ wide, onTab, pick, onPicked }) {
               <Icon name="search" size={19} color="var(--gold)" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Например: стаканчик, молоко, салфетки"
                 name="wh-count-q" autoComplete="off" aria-label="Поиск позиции"
-                style={{ flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", color: "var(--cream)", fontFamily: "var(--font-sans)", fontSize: 15 }} />
+                style={{ flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", color: "var(--cream)", fontFamily: "var(--font-sans)", fontSize: 16 }} />
               {q && <button type="button" onClick={() => setQ("")} aria-label="Очистить" style={{ background: "none", border: "none", color: "var(--cream-mute)", cursor: "pointer", display: "inline-flex" }}><Icon name="x" size={18} /></button>}
             </form>
             <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
@@ -153,6 +153,7 @@ function CountSheet({ it, doc, desktop, onClose }) {
   const [grams, setGrams] = React.useState("");
   const [show, setShow] = React.useState(false);
   const [copied, setCopied] = React.useState("");
+  const [copyFail, setCopyFail] = React.useState("");
   const [allV, setAllV] = React.useState(false);
   React.useEffect(() => { const t = setTimeout(() => setShow(true), 10); return () => clearTimeout(t); }, []);
   const close = () => { setShow(false); setTimeout(onClose, 220); };
@@ -169,10 +170,14 @@ function CountSheet({ it, doc, desktop, onClose }) {
   const reqHint = doc.free && usedPacks.length === 1 && !num(loose) && !frac && !num(grams)
     ? { q: usedPacks[0][0], w: C.plural(usedPacks[0][0], packs[usedPacks[0][1]].n) } : null;
 
+  // ✓ — только если правда скопировалось; иначе просим выделить вручную
   const copy = (text, key) => {
-    const done = () => { setCopied(key); setTimeout(() => setCopied(""), 1500); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done); else done();
+    window.WH_copyText(text).then((ok) => {
+      if (ok) { setCopyFail(""); setCopied(key); setTimeout(() => setCopied(""), 1500); }
+      else { setCopied(""); setCopyFail(key); setTimeout(() => setCopyFail(""), 3500); }
+    });
   };
+  const failNote = { fontSize: 12.5, fontWeight: 600, color: "var(--warn)", marginTop: 6, lineHeight: 1.4 };
   const step = (i, d) => setCnt((a) => a.map((v, j) => (j === i ? Math.max(0, v + d) : v)));
 
   const panel = desktop
@@ -209,11 +214,12 @@ function CountSheet({ it, doc, desktop, onClose }) {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 10.5, color: "var(--cream-mute)", letterSpacing: ".1em", textTransform: "uppercase" }}>Название в 1С</div>
               <div style={{ fontSize: 14, fontWeight: 700, color: "var(--cream)", marginTop: 3, lineHeight: 1.35 }}>{it.name}</div>
+              {copyFail === "name" && <div style={failNote} role="status">Не скопировалось — выдели вручную</div>}
             </div>
             {(
               <button onClick={() => copy(it.name, "name")} aria-label="Скопировать название" style={{ flex: "0 0 auto", width: 40, height: 40, borderRadius: 11, border: "none", cursor: "pointer",
-                background: copied === "name" ? "rgba(159,192,106,0.18)" : "var(--gold)", color: copied === "name" ? "var(--ok)" : "var(--choc-900)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                <Icon name={copied === "name" ? "check" : "copy"} size={18} />
+                background: copied === "name" ? "rgba(159,192,106,0.18)" : copyFail === "name" ? "rgba(224,177,90,0.18)" : "var(--gold)", color: copied === "name" ? "var(--ok)" : copyFail === "name" ? "var(--warn)" : "var(--choc-900)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <Icon name={copied === "name" ? "check" : copyFail === "name" ? "x" : "copy"} size={18} />
               </button>
             )}
           </div>
@@ -272,10 +278,11 @@ function CountSheet({ it, doc, desktop, onClose }) {
             {!empty && (
               <button onClick={() => copy(C.fmt(total), "num")} aria-label="Скопировать число" style={{ flex: "0 0 auto", width: 44, height: 44, borderRadius: 12, border: "none", cursor: "pointer",
                 background: "rgba(34,20,9,0.16)", color: "var(--choc-900)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                <Icon name={copied === "num" ? "check" : "copy"} size={20} />
+                <Icon name={copied === "num" ? "check" : copyFail === "num" ? "x" : "copy"} size={20} />
               </button>
             )}
           </div>
+          {!empty && copyFail === "num" && <div style={failNote} role="status">Не скопировалось — выдели вручную</div>}
           {empty && <div style={{ fontSize: 12.5, color: "var(--cream-mute)", marginTop: 8 }}>Нажми «+» или впиши число — сразу увидишь ответ.</div>}
 
           {doc.free && packs.length > 0 && (
@@ -299,10 +306,11 @@ function CountSheet({ it, doc, desktop, onClose }) {
                     padding: "8px 11px", borderRadius: 10, fontFamily: "var(--font-sans)", fontSize: 12.5, fontWeight: 600, textAlign: "left",
                     border: "1px solid " + (copied === v ? "rgba(159,192,106,0.5)" : "var(--line-strong)"),
                     background: copied === v ? "rgba(159,192,106,0.16)" : "var(--choc-700)", color: copied === v ? "var(--ok)" : "var(--cream)" }}>
-                    <Icon name={copied === v ? "check" : "copy"} size={13} />{v}
+                    <Icon name={copied === v ? "check" : copyFail === v ? "x" : "copy"} size={13} />{v}
                   </button>
                 ))}
               </div>
+              {copyFail && it.variants.includes(copyFail) && <div style={failNote} role="status">Не скопировалось — выдели вручную: <span style={{ color: "var(--cream)" }}>{copyFail}</span></div>}
               {it.variants.length > 8 && !allV && (
                 <button onClick={() => setAllV(true)} style={{ marginTop: 8, background: "none", border: "none", color: "var(--gold)", cursor: "pointer",
                   fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 700, padding: "4px 0" }}>Показать все {it.variants.length}</button>

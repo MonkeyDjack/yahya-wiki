@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YAHYA Wiki</title>
 <link rel="preconnect" href="https://hczsybtjcmlqbaxwhgyp.supabase.co" crossorigin>
+<link rel="preconnect" href="https://menu.yahya.kg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin>
+<!-- SDK Supabase: версия закреплена, integrity обязателен. При обновлении менять версию здесь и у тега script SDK ниже
+     и пересчитывать hash: curl -s <url> | openssl dgst -sha384 -binary | base64 -->
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -1039,8 +1042,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
 }
 .checklist-item:focus-within{outline:2px solid var(--accent-hover);outline-offset:2px;border-radius:6px;}
 </style>
-<link rel="stylesheet" href="assets/design.css?v=20261102">
-<script src="assets/design.js" defer></script>
+<link rel="stylesheet" href="assets/design.css?v=20261224b">
+<script src="assets/design.js?v=20261224b" defer></script>
 </head>
 <body>
 
@@ -1214,7 +1217,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
   </div>
   <div class="glossary-search-bar" role="search">
     <label for="glossarySearch" class="sr-only">Поиск термина</label>
-    <form style="display:contents" role="none" autocomplete="off" onsubmit="return false"><input class="glossary-search" type="search" placeholder="Поиск термина..." id="glossarySearch" oninput="filterGlossary()" autocomplete="off" enterkeyhint="search"></form>
+    <form style="display:contents" role="none" autocomplete="off" onsubmit="return false"><input class="glossary-search" type="search" placeholder="Поиск термина…" id="glossarySearch" oninput="filterGlossary()" autocomplete="off" enterkeyhint="search"></form>
     <div class="page-filter" id="glossaryFilter" style="padding:0;border:none;flex-wrap:wrap;"></div>
   </div>
   <div class="glossary-empty" id="glossaryEmpty" role="status" hidden><span>Ничего не найдено.</span>
@@ -1235,7 +1238,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
 <!-- Только для вошедших: без сессии renderPos() показывает стену входа (как «Техники продаж»).
      Внутри два раздела (setPosSection): видеоинструкции открытия/закрытия смены (POS_VIDEOS)
      и самостоятельное React-приложение «Склад ХОЗ» из warehouse-training/ через iframe —
-     src ставится лениво при первом открытии раздела, чтобы React/Babel/фото не грузились заранее. -->
+     src ставится лениво при первом открытии раздела, чтобы React и фото не грузились заранее. -->
 <div id="page-pos" class="page">
   <div id="posWall"></div>
   <div id="posInner" hidden>
@@ -1250,7 +1253,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
     <div id="posShift" class="pos-section active"></div>
     <div id="posWarehouse" class="pos-section">
       <iframe id="warehouseFrame"
-              data-src="./warehouse-training/index.html?v=20261224"
+              data-src="./warehouse-training/index.html?v=20261224b"
               title="Склад ХОЗ: заявки и как считать в 1С"
               style="width:100%;border:0;display:block;background:var(--bg-page);"></iframe>
     </div>
@@ -1307,7 +1310,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:1
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- SDK Supabase — здесь, а не в <head>: не блокирует первую отрисовку (скачивается заранее через preload) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 
 <script>
 // ════════════════════════════════════════════════
@@ -1331,7 +1334,8 @@ let _builtinCardsPromise = null;
 function getBuiltinCards() {
   if (BUILTIN_CARDS) return Promise.resolve(BUILTIN_CARDS);
   if (!_builtinCardsPromise) {
-    _builtinCardsPromise = fetch('builtin.json', { cache: 'force-cache' })
+    // меняй ?v при каждой перевыгрузке builtin.json
+    _builtinCardsPromise = fetch('builtin.json?v=20261224b', { cache: 'force-cache' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(list => (BUILTIN_CARDS = Array.isArray(list) ? list : []))
       .catch(e => { console.warn('builtin.json не загрузился', e); _builtinCardsPromise = null; return []; });
@@ -4382,7 +4386,7 @@ function roleLabel(role) {
   if (role === 'admin') return 'Админ';
   if (role === 'branch_admin') return 'Админ филиала';
   if (role === 'editor') return 'Редактор';
-  if (role === 'bar_editor') return 'Старший барист';
+  if (role === 'bar_editor') return 'Старший бариста';
   return 'Продавец';
 }
 function roleIcon(role) {
@@ -4783,6 +4787,11 @@ function myBranchName() {
   return (USER_PROFILE?.branch || '').trim();
 }
 
+// Месяц и день по местному времени. toISOString() даёт UTC, а Бишкек = UTC+6:
+// с 00:00 до 06:00 «текущий» месяц и день были бы ещё вчерашними.
+function ymLocal(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function ymdLocal(d) { return ymLocal(d) + '-' + String(d.getDate()).padStart(2, '0'); }
+
 async function loadBranchData() {
   BRANCH_DATA = null;
   if (!sb || !(isBranchAdmin || isAdmin)) return;
@@ -4792,16 +4801,14 @@ async function loadBranchData() {
     if (mod) r = mod(r);
     return r.then(x => x, e => ({data: null, error: e}));
   };
-  const month = new Date().toISOString().slice(0, 7);
-  const prevM = (() => {
-    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
-    return d.toISOString().slice(0, 7);
-  })();
+  const now = new Date();
+  const month = ymLocal(now);
+  const prevM = ymLocal(new Date(now.getFullYear(), now.getMonth() - 1, 1));
 
   const [sales, tops, staff, ranking, training] = await Promise.all([
     // 62 дня хватает на текущий и прошлый месяц целиком при любой их длине.
     q('branch_sales', 'day,branch,checks,revenue,discount',
-      r => r.gte('day', new Date(Date.now() - 62 * 864e5).toISOString().slice(0, 10))
+      r => r.gte('day', ymdLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 62)))
             .order('day', {ascending: false})),
     q('branch_top_items', 'month,branch,rank,item,qty,revenue',
       r => r.eq('month', month).order('rank', {ascending: true})),
@@ -4951,13 +4958,7 @@ async function handleAuthExpired() {
   }
   // Токен действительно недействителен → выходим
   const wasEditor = isAdmin || isBarEditor || isContentEditor;
-  isAdmin = false;
-  isBarEditor = false;
-  isContentEditor = false;
-  USER_PROFILE = null;
-  document.body.classList.remove('is-admin');
-  document.body.classList.remove('is-bar-editor');
-  document.body.classList.remove('is-content-editor');
+  resetSessionState();
   try { await sb.auth.signOut(); } catch(e) {}
   rerenderAll();
   if (wasEditor) {
@@ -5100,7 +5101,7 @@ function applyRoute(rawHash) {
   try {
     showPage(page);
     if (currentPage === 'techniques') {
-      if (kind === 'topic' && arg && TECHNIQUES_DATA.some(t => t.id === arg)) {
+      if (kind === 'topic' && arg && TECHNIQUES_DATA.some(t => t.id === arg) && !isTopicLocked(arg)) {
         if (currentTechView !== 'topic' || currentTopicId !== arg) topicOpenedAt = Date.now();
         currentTechView = 'topic';
         currentTopicId = arg;
@@ -5364,7 +5365,7 @@ function renderCards() {
   const sect = currentSection === 'all' ? null : currentSection;
   const filtered = sect ? all.filter(c => c.location === sect) : all;
   const cats = sect ? getCardCategories(sect) : new Set(filtered.map(c => c.category).filter(Boolean));
-  // Управление категориями — админу и редактору. Старший барист не трогает структуру.
+  // Управление категориями — админу и редактору. Старший бариста не трогает структуру.
   const catMgrBtn = canEditContent() && sect ? `<button class="btn admin-only" style="margin-left:auto" onclick="openCatManager('card','${sect}')">⚙ Категории</button>` : '';
   if (cats.size > 0 || canEditContent()) {
     navCat.classList.remove('hidden');
@@ -5541,8 +5542,8 @@ function toolCardHTML(t) {
   const typeClass = isKnown ? t.tool_type : 'custom';
   const typeName = known[t.tool_type] || t.tool_type || '—';
 
-  return `<div class="tool-card" id="tc-${t.id}" onclick="flipTool('${t.id}',event)">
-  ${isAdmin ? `<button class="tool-edit-btn admin-only" onclick="openToolModal('${t.id}');event.stopPropagation()" aria-label="Редактировать">✎</button>` : ''}
+  return `<div class="tool-card" id="tc-${escAttr(t.id)}" onclick="flipTool(${jsArg(t.id)},event)">
+  ${isAdmin ? `<button class="tool-edit-btn admin-only" onclick="openToolModal(${jsArg(t.id)});event.stopPropagation()" aria-label="Редактировать">✎</button>` : ''}
   <div class="tool-inner">
     <div class="tool-front">
       <div class="tool-type-badge ${escAttr(typeClass)}">${escHtml(typeName)}</div>
@@ -5576,7 +5577,7 @@ function renderToolsFilters() {
   if (currentToolFilter !== 'all' && !ordered.includes(currentToolFilter)) currentToolFilter = 'all';
   bar.innerHTML =
     `<button class="filter-btn ${currentToolFilter==='all'?'active':''}" onclick="setToolFilter('all')">Все</button>` +
-    ordered.map(t => `<button class="filter-btn ${currentToolFilter===t?'active':''}" onclick="setToolFilter(decodeURIComponent('${encodeURIComponent(t)}'))">${escHtml(labels[t]||t)}</button>`).join('') +
+    ordered.map(t => `<button class="filter-btn ${currentToolFilter===t?'active':''}" onclick="setToolFilter(${jsArg(t)})">${escHtml(labels[t]||t)}</button>`).join('') +
     (isAdmin ? `<button class="btn admin-only" style="margin-left:auto" onclick="openCatManager('tool')">⚙ Категории</button>` : '');
 }
 
@@ -5615,6 +5616,11 @@ function moduleProgressPct(num) {
 function isModulePassed(num) {
   return !!BEST_PASSED['module' + num];
 }
+// Темы Модуля 2 закрыты до сдачи Модуля 1 не только с виду (pointer-events), но и по ссылке и с клавиатуры
+function isTopicLocked(id) {
+  const t = TECHNIQUES_DATA.find(x => x.id === id);
+  return !!t && !!t.data && t.data.module === 2 && !isModulePassed(1) && !canEditContent();
+}
 // Что показывать как статус теста: лучшая успешная попытка, иначе последняя
 function moduleStatusAttempt(num) {
   return BEST_PASSED['module' + num] || LATEST_ATTEMPTS['module' + num] || null;
@@ -5626,7 +5632,7 @@ function getQuiz(num) {
 
 function quizCooldownRemainingMs(num) {
   const q = getQuiz(num);
-  const cdMin = q?.data?.cooldown_minutes || 30;
+  const cdMin = q?.data?.cooldown_minutes ?? 30;
   const att = LATEST_ATTEMPTS['module' + num];
   if (!att || att.passed) return 0;
   if (isModulePassed(num)) return 0;   // зачёт уже есть — тренировочные пересдачи без паузы
@@ -5706,7 +5712,7 @@ function renderTechniques() {
     const pct = moduleProgressPct(num);
     const passed = isModulePassed(num);
     const introTile = m.intro ? `
-      <div class="tech-topic-tile intro" role="button" tabindex="0" onclick="openTopic('${m.intro.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+      <div class="tech-topic-tile intro" role="button" tabindex="0" onclick="openTopic(${jsArg(m.intro.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
         <div class="num">Введение</div>
         <div class="title">${escHtml(m.intro.data.title)}</div>
         <div class="tagline">Прочитай перед началом</div>
@@ -5714,9 +5720,9 @@ function renderTechniques() {
     const topicsHTML = m.topics.map(t => {
       const done = isTechniqueDone(t.id);
       return `
-      <div class="tech-topic-tile ${done ? 'done' : ''}" role="button" tabindex="0" onclick="openTopic('${t.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}">
+      <div class="tech-topic-tile ${done ? 'done' : ''}" role="button" tabindex="0" onclick="openTopic(${jsArg(t.id)})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}">
         ${done ? '<div class="check" aria-label="изучено">✓</div>' : ''}
-        ${canEditContent() ? `<button class="edit-btn admin-only" onclick="event.stopPropagation();openTechniqueEditor('${t.id}')" title="Редактировать">✎</button>` : ''}
+        ${canEditContent() ? `<button class="edit-btn admin-only" onclick="event.stopPropagation();openTechniqueEditor(${jsArg(t.id)})" title="Редактировать">✎</button>` : ''}
         <div class="num">${escHtml(topicNum(t))}</div>
         <div class="title">${escHtml(t.data.title || '')}</div>
         ${t.data.tagline ? `<div class="tagline">${escHtml(t.data.tagline)}</div>` : ''}
@@ -5727,10 +5733,11 @@ function renderTechniques() {
     const allDone = m.topics.length && m.topics.every(t => isTechniqueDone(t.id));
     const att = LATEST_ATTEMPTS['module' + num];
     const cdMs = quizCooldownRemainingMs(num);
-    const quizDisabled = !allDone && !canEditContent();
+    const quizDisabled = (!allDone || locked) && !canEditContent();
     const best = BEST_PASSED['module' + num];
     const quizCaption = quizDisabled
-      ? `Доступна, когда изучены все ${m.topics.length} тем (сейчас ${m.topics.filter(t => isTechniqueDone(t.id)).length})`
+      ? (locked && allDone ? 'Доступна после сдачи аттестации Модуля 1'
+        : `Доступна, когда изучены все ${m.topics.length} тем (сейчас ${m.topics.filter(t => isTechniqueDone(t.id)).length})`)
       : best
         ? `Сдан ✓ — лучший результат ${best.score}/${best.total}. Можно пересдать для тренировки: зачёт не пропадёт.`
         : (cdMs > 0)
@@ -5746,7 +5753,8 @@ function renderTechniques() {
     const quizClick = (!quizDisabled && cdMs === 0)
       ? `startQuiz(${num})`
       : (quizDisabled
-          ? `showToast('Сначала изучи все темы модуля — отметь каждую кнопкой «Я изучил»')`
+          ? (locked && allDone ? `showToast('Сначала сдай аттестацию Модуля 1')`
+            : `showToast('Сначала изучи все темы модуля — отметь каждую кнопкой «Я изучил»')`)
           : `showToast('Следующая попытка через ${Math.ceil(cdMs/60000)} мин — перечитай темы, где ошибся')`);
     const adminEditBtn = canEditContent()
       ? `<button class="edit-btn admin-only" style="position:absolute;top:10px;right:10px"
@@ -5800,7 +5808,7 @@ function renderTechniques() {
       ${renderModule(2, m2, m2Locked)}
       ${renderServiceQuizBlock()}
       ${canEditContent() ? `<div style="margin-top:24px;padding:14px 18px;background:var(--bg-card);border:1px dashed var(--accent);border-radius:10px;font-size:13px;color:var(--text-dim)">
-        ${isAdmin ? 'Режим админа: правка тем/тестов + удаление + дашборд + создание юзеров.' : 'Режим редактора: можешь править темы и тесты. Удаление и управление юзерами — только у админа.'}
+        ${isAdmin ? 'Режим админа: правка тем/тестов + удаление + дашборд + создание сотрудников.' : 'Режим редактора: можешь править темы и тесты. Удаление и управление сотрудниками — только у админа.'}
       </div>` : ''}
     </div>
   `;
@@ -5862,6 +5870,7 @@ function startTopicTimer(id) {
 }
 
 function openTopic(id) {
+  if (isTopicLocked(id)) { showToast('Модуль 2 откроется после сдачи аттестации Модуля 1'); return; }
   if (/\.0$/.test(id)) markIntroSeen(id);
   currentTopicId = id;
   currentTechView = 'topic';
@@ -5996,7 +6005,7 @@ function renderTopicView(root) {
           : 'Отметь тему — после всех тем модуля откроется тест.'}</div>` : ''}
       </div>
       <button class="tech-mark-done-btn ${done ? 'done' : ''}" id="markDoneBtn"
-        ${(waitLeft > 0 || (done && !canUnmark)) ? 'disabled' : ''} onclick="markTechniqueDone('${t.id}')"
+        ${(waitLeft > 0 || (done && !canUnmark)) ? 'disabled' : ''} onclick="markTechniqueDone(${jsArg(t.id)})"
         ${canUnmark ? 'title="Снять отметку (только админ/редактор)"' : ''}>
         ${done ? (canUnmark ? '✓ Изучено · снять' : '✓ Изучено') : (waitLeft > 0 ? `⏳ ${waitLeft} сек` : 'Я изучил')}
       </button>
@@ -6008,7 +6017,7 @@ function renderTopicView(root) {
     <div class="tech-topic-nav">
       <button class="btn nav-back" onclick="techBack()">← К модулям</button>
       ${nextId
-        ? `<button class="tech-mark-done-btn nav-next" onclick="openTopic('${nextId}')">Следующая →</button>`
+        ? `<button class="tech-mark-done-btn nav-next" onclick="openTopic(${jsArg(nextId)})">Следующая →</button>`
         : `<div style="font-size:13px;color:var(--text-dim);text-align:right;align-self:center">Последняя тема модуля</div>`}
     </div>
   `;
@@ -6016,7 +6025,7 @@ function renderTopicView(root) {
   root.innerHTML = `
     <div class="tech-topic-view">
       <button class="tech-back-btn" onclick="techBack()">← К модулям</button>
-      ${canEditContent() ? `<button class="btn admin-only" style="margin-left:10px" onclick="openTechniqueEditor('${t.id}')">✎ Редактировать</button>` : ''}
+      ${canEditContent() ? `<button class="btn admin-only" style="margin-left:10px" onclick="openTechniqueEditor(${jsArg(t.id)})">✎ Редактировать</button>` : ''}
       ${body}
       ${markBar}
       ${navBar}
@@ -6036,6 +6045,12 @@ function getNextTopicId(currentId) {
   if (i < 0 || i + 1 >= seq.length) return null;
   return seq[i + 1].id;
 }
+
+// Кнопки записи на медленной сети: пока запрос идёт, повторный тап ничего не шлёт
+// (иначе две попытки теста в журнале или «такая запись уже есть» при удачной первой).
+let _quizSubmitting = false;
+const _progressBusy = new Set();
+const _ackBusy = new Set();
 
 async function markTechniqueDone(id) {
   if (!USER_PROFILE) { showToast('Войди сначала'); return; }
@@ -6058,10 +6073,12 @@ async function markTechniqueDone(id) {
     showToast(`Прочитай тему — кнопка откроется через ${waitLeft} сек`);
     return;
   }
+  if (_progressBusy.has(id)) return;
+  _progressBusy.add(id);
   const ok = await dbWrite(
     () => sb.from('user_progress').insert({user_id: USER_PROFILE.id, technique_id: id}),
     'Ошибка сохранения прогресса'
-  );
+  ).finally(() => _progressBusy.delete(id));
   if (ok) {
     USER_PROGRESS.push({user_id: USER_PROFILE.id, technique_id: id, completed_at: new Date().toISOString()});
     showToast('Изучено ✓');
@@ -6095,6 +6112,7 @@ function buildQuizSet(quiz) {
 function startQuiz(num) {
   const quiz = QUIZZES_DATA.find(q => q.id === 'module' + num);
   if (!quiz) { showToast('Тест не найден'); return; }
+  if (num === 2 && !isModulePassed(1) && !canEditContent()) { showToast('Сначала сдай аттестацию Модуля 1'); return; }
   if (quizCooldownRemainingMs(num) > 0) {
     showToast('Подожди до следующей попытки');
     return;
@@ -6147,7 +6165,7 @@ function renderQuizView(root) {
       <button class="tech-back-btn" onclick="cancelQuiz()">← Прервать</button>
       <h1>${escHtml(d.title || 'Аттестация')}</h1>
       <div class="tech-quiz-meta">
-        ${currentQuizSet.length} вопросов${currentQuizSet.length < bank.length ? ` (случайные из банка в ${bank.length})` : ''} · проходной балл ${d.pass_score || 80}%
+        ${currentQuizSet.length} вопросов${currentQuizSet.length < bank.length ? ` (случайные из банка в ${bank.length})` : ''} · проходной балл ${d.pass_score ?? 80}%
       </div>
       ${questionsHTML}
       <div class="tech-quiz-submit-bar">
@@ -6210,6 +6228,7 @@ async function submitQuiz() {
     scrollToQuizQuestion(miss[0] - 1);
     return;
   }
+  if (_quizSubmitting) return;   // второй тап, пока первая попытка сохраняется
   // Подсказка «ответь на все вопросы» больше не актуальна — убираем, чтобы не висела над результатом
   clearTimeout(toastTimer); document.getElementById('toast')?.classList.remove('show');
   const questions = quiz.data.questions || [];
@@ -6221,9 +6240,12 @@ async function submitQuiz() {
     if (ai != null && questions[item.qi]?.options[ai]?.correct) score++;
   });
   const total = asked.length;
-  const passScore = quiz.data.pass_score || 80;
+  const passScore = quiz.data.pass_score ?? 80;
   const passed = total > 0 && (score / total * 100) >= passScore;
 
+  _quizSubmitting = true;
+  const sbtn = document.getElementById('quizSubmitBtn');
+  if (sbtn) sbtn.disabled = true;
   const ok = await dbWrite(
     () => sb.from('quiz_attempts').insert({
       user_id: USER_PROFILE.id,
@@ -6232,7 +6254,7 @@ async function submitQuiz() {
       answers: currentQuizAnswers
     }),
     'Ошибка сохранения результата'
-  );
+  ).finally(() => { _quizSubmitting = false; if (sbtn && sbtn.isConnected) sbtn.disabled = false; });
   if (!ok) return;
 
   LATEST_ATTEMPTS[currentQuizId] = {
@@ -6263,7 +6285,7 @@ function renderQuizResultView(root) {
   const questions = d.questions || [];
   const att = LATEST_ATTEMPTS[currentQuizId];
   if (!att) { backToModules(); return; }
-  const passScore = d.pass_score || 80;
+  const passScore = d.pass_score ?? 80;
   const pct = Math.round(att.score / att.total * 100);
   const moduleNum = parseInt(currentQuizId.replace('module', ''), 10);
 
@@ -6299,20 +6321,23 @@ function renderQuizResultView(root) {
           <div class="q">${escHtml(w.q)}</div>
           <div class="your"><b>Твой ответ:</b> ${escHtml(w.your)}</div>
           <div class="right"><b>Правильно:</b> ${escHtml(w.right)}</div>
-          ${w.topic ? `<button type="button" class="link-btn tech-reread" onclick="openTopic('${escAttr(w.topic.id)}')">📖 Перечитай тему ${escHtml(topicNum(w.topic))} «${escHtml(w.topic.data.title || '')}»</button>` : ''}
+          ${w.topic ? `<button type="button" class="link-btn tech-reread" onclick="openTopic(${jsArg(w.topic.id)})">📖 Перечитай тему ${escHtml(topicNum(w.topic))} «${escHtml(w.topic.data.title || '')}»</button>` : ''}
         </div>
       `).join('')}
     </div>
   `;
 
   const isService = moduleNum === SERVICE_QUIZ_NUM;
+  // Пауза — из настроек теста (как в quizCooldownRemainingMs); после зачёта пересдачи без паузы
+  const cdm = isModulePassed(moduleNum) ? 0 : (d.cooldown_minutes ?? 30);
+  const retry = cdm > 0 ? `через ${cdm} мин попробуй ещё раз` : 'попробуй ещё раз';
   const nextStep = isService
-    ? (att.passed ? 'Правила сервиса сданы. Главное теперь — делать так каждую смену.' : 'Не страшно. Перечитай правила обслуживания, через 30 минут попробуй ещё раз.')
+    ? (att.passed ? 'Правила сервиса сданы. Главное теперь — делать так каждую смену.' : `Не страшно. Перечитай правила обслуживания, ${retry}.`)
     : att.passed
     ? (moduleNum === 1
         ? `Модуль 2 разблокирован — там ${getModuleData(2).topics.length} продвинутых техник.`
         : 'Ты прошёл оба модуля. Можешь перепройти любой материал в любое время.')
-    : `Не страшно. Перечитай темы Модуля ${moduleNum}, через 30 минут попробуй ещё раз.`;
+    : `Не страшно. Перечитай темы Модуля ${moduleNum}, ${retry}.`;
 
   root.innerHTML = `
     <div class="tech-topic-view tech-quiz-result">
@@ -6334,7 +6359,7 @@ function renderQuizResultView(root) {
       ${wrongHTML}
       ${(wrongs.length && isService) ? `<div class="tech-section"><button type="button" class="btn" onclick="openServiceRules()">📏 Перечитать правила обслуживания</button></div>` : ''}
       ${(wrongs.length && !isService) ? `<div class="tech-section"><h3>Темы модуля</h3><div class="tech-reread-list">${getModuleData(moduleNum).topics.map(t =>
-        `<button type="button" class="btn" onclick="openTopic('${escAttr(t.id)}')">${escHtml(topicNum(t))} ${escHtml(t.data.title || '')}</button>`).join('')}</div></div>` : ''}
+        `<button type="button" class="btn" onclick="openTopic(${jsArg(t.id)})">${escHtml(topicNum(t))} ${escHtml(t.data.title || '')}</button>`).join('')}</div></div>` : ''}
     </div>
   `;
 }
@@ -6609,8 +6634,8 @@ function buildQuizForm(q) {
     <div><div class="fsec">Параметры теста</div>
       <div class="fgrid">
         <div class="ff"><label>Заголовок</label><input id="quiz-title" value="${escHtml(d.title||'')}"></div>
-        <div class="ff"><label>Проходной балл, %</label><input id="quiz-pass" type="number" min="0" max="100" value="${d.pass_score||80}"></div>
-        <div class="ff"><label>Кулдаун между попытками, мин</label><input id="quiz-cd" type="number" min="0" value="${d.cooldown_minutes||30}"></div>
+        <div class="ff"><label>Проходной балл, %</label><input id="quiz-pass" type="number" min="0" max="100" value="${d.pass_score ?? 80}"></div>
+        <div class="ff"><label>Кулдаун между попытками, мин</label><input id="quiz-cd" type="number" min="0" value="${d.cooldown_minutes ?? 30}"></div>
         <div class="ff"><label>Вопросов в попытке (банк: ${questions.length})</label><input id="quiz-pick" type="number" min="1" value="${d.pick_count||QUIZ_PICK_DEFAULT}"></div>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:6px">Каждая попытка — случайные N вопросов из банка в случайном порядке, варианты ответов тоже перемешиваются. Поставь число не меньше размера банка, чтобы спрашивать всё.</p>
@@ -6680,8 +6705,11 @@ async function saveQuiz() {
   if (!q) return;
   const moduleNum = q.data.module;
   const title = document.getElementById('quiz-title').value.trim();
-  const passScore = parseInt(document.getElementById('quiz-pass').value, 10) || 80;
-  const cooldown = parseInt(document.getElementById('quiz-cd').value, 10) || 30;
+  // 0 — допустимое значение (без паузы / любой балл), поэтому не «|| 30»
+  const pv = parseInt(document.getElementById('quiz-pass').value, 10);
+  const passScore = Number.isFinite(pv) ? Math.min(100, Math.max(0, pv)) : 80;
+  const cv = parseInt(document.getElementById('quiz-cd').value, 10);
+  const cooldown = Number.isFinite(cv) ? Math.max(0, cv) : 30;
   const pickCount = parseInt(document.getElementById('quiz-pick').value, 10) || QUIZ_PICK_DEFAULT;
   const intro = document.getElementById('quiz-intro').value.trim();
 
@@ -7035,7 +7063,7 @@ function mySalesBlockHTML() {
 
   const today = new Date();
   const monthStart = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-01`;
-  const week = new Date(today.getTime() - 6 * 864e5).toISOString().slice(0, 10);
+  const week = ymdLocal(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6));
 
   const sum = (list, f) => list.reduce((a, r) => a + (Number(r[f]) || 0), 0);
   const inMonth = rows.filter(r => r.day >= monthStart);
@@ -7847,9 +7875,17 @@ function openProfileEditor(userId) {
   if (!p) return;
   document.getElementById('modalTitle').textContent = 'Редактировать профиль';
   document.getElementById('btnDelete').style.display = 'none';
-  const branchOptions = ['', ...BRANCH_LIST]
-    .map(b => `<option value="${escAttr(b)}" ${(p.branch||'')===b?'selected':''}>${b||'— не указан —'}</option>`)
-    .join('');
+  // Филиал в базе может быть записан иначе, чем в BRANCH_LIST (в 1С — 'АЭРОПОРТ', 'ЦУМ'…):
+  // сравниваем без регистра и пробелов, а в value кладём сохранённое написание, чтобы
+  // любое сохранение профиля (QR, должность) не стирало филиал в ''.
+  const norm = s => (s||'').trim().toUpperCase();
+  const stored = p.branch || '';
+  const hit = BRANCH_LIST.find(b => norm(b) === norm(stored));
+  const branchOptions = ['', ...BRANCH_LIST].map(b => {
+    const sel = b === '' ? !stored.trim() : hit === b;
+    const val = (sel && stored) ? stored : b;
+    return `<option value="${escAttr(val)}" ${sel?'selected':''}>${escHtml(b||'— не указан —')}</option>`;
+  }).join('') + (stored.trim() && !hit ? `<option value="${escAttr(stored)}" selected>${escHtml(stored)} (как в базе)</option>` : '');
   document.getElementById('modalBody').innerHTML = `
     <div><div class="fsec">Профиль сотрудника</div>
       <div class="ff"><label>Имя</label>
@@ -7870,19 +7906,19 @@ function openProfileEditor(userId) {
       <div class="ff" style="margin-top:12px"><label>Роль</label>
         <select id="prof-role">
           <option value="seller" ${p.role==='seller'?'selected':''}>Продавец</option>
-          <option value="bar_editor" ${p.role==='bar_editor'?'selected':''}>Старший барист (только бар-карточки)</option>
+          <option value="bar_editor" ${p.role==='bar_editor'?'selected':''}>Старший бариста (только бар-карточки)</option>
           <option value="editor" ${p.role==='editor'?'selected':''}>Редактор техник продаж (без удаления)</option>
           <option value="branch_admin" ${p.role==='branch_admin'?'selected':''}>Админ филиала (только своя точка)</option>
           <option value="admin" ${p.role==='admin'?'selected':''}>Админ (полные права)</option>
         </select>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Админ — полный доступ + удаление. Редактор — может править темы и тесты, но не удалять и не управлять юзерами. Старший барист — только бар-карточки.</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Админ — полный доступ + удаление. Редактор — может править темы и тесты, но не удалять и не управлять сотрудниками. Старший бариста — только бар-карточки.</div>
       </div>
     </div>
     <div><div class="fsec">Логин (email)</div>
       ${ALL_AUTH_USERS[p.id]?.email ? `
       <div class="ff"><label>Логин для входа</label>
         <input id="prof-email" value="${escAttr(ALL_AUTH_USERS[p.id].email)}" placeholder="tsum-aigul или полный email" autocomplete="off" spellcheck="false">
-        <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Простой логин дополнится @yahya.local. Смена логина сотрудника не разлогинивает — просто входить теперь по новому.</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Простой логин дополнится @yahya.local. Смена логина сотрудника не разлогинивает — просто входить теперь по-новому.</div>
       </div>` : `
       <div style="font-size:13px;color:var(--text-dim)">Логины загружаются через функцию <b>admin_list_auth_users</b> — открой дашборд заново; если не появились, запусти admin_users_migration.sql в Supabase SQL Editor.</div>`}
     </div>
@@ -7946,7 +7982,9 @@ async function saveProfile() {
     isAdmin         = (role === 'admin');
     isBarEditor     = (role === 'bar_editor');
     isContentEditor = (role === 'editor');
+    isBranchAdmin   = (role === 'branch_admin');
     document.body.classList.toggle('is-admin', isAdmin);
+    document.body.classList.toggle('is-branch-admin', isBranchAdmin);
     document.body.classList.toggle('is-bar-editor', isBarEditor);
     document.body.classList.toggle('is-content-editor', isContentEditor);
   }
@@ -8031,7 +8069,7 @@ function adminSetUserPassword(userId) {
       ${login ? `<div style="font-size:13px;color:var(--text-dim);margin-bottom:14px">
         Логин: <b style="color:var(--text-body)">${escHtml(login)}</b>
         <button class="btn" style="padding:3px 9px;font-size:12px;margin-left:6px"
-                onclick="copyText('${escAttr(login)}','Логин скопирован ✓')">📋</button>
+                onclick="copyText(${jsArg(login)},'Логин скопирован ✓')">📋</button>
       </div>` : ''}
       <div class="ff"><label>Новый пароль</label>
         <div style="display:flex;gap:8px;align-items:center">
@@ -8154,7 +8192,7 @@ function openCreateUserModal() {
         </div>
         <div class="ff"><label>Пароль</label>
           <input id="newuser-pwd" type="text" placeholder="минимум 6 символов" autocomplete="new-password">
-          <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Сообщи продавцу — он сможет менять у тебя.</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Сообщи сотруднику — потом он сможет сменить пароль сам: Профиль → 🔑 Пароль.</div>
         </div>
       </div>
       <div class="fgrid" style="margin-top:12px">
@@ -8173,7 +8211,7 @@ function openCreateUserModal() {
         <div class="ff"><label>Роль</label>
           <select id="newuser-role">
             <option value="seller" selected>Продавец</option>
-            <option value="bar_editor">Старший барист (только бар)</option>
+            <option value="bar_editor">Старший бариста (только бар)</option>
             <option value="editor">Редактор техник (без удаления)</option>
             <option value="branch_admin">Админ филиала (только своя точка)</option>
           </select>
@@ -8351,8 +8389,8 @@ function renderGlossary() {
   const grid = document.getElementById('glossaryGrid');
   const sorted = [...GLOSSARY_DATA].sort((a, b) => glossCatCmp(a.category, b.category) || a.term.localeCompare(b.term, 'ru'));
   const cards = sorted.map(g => `
-    <div class="gloss-card" data-id="${g.id}" data-cat="${escHtml(g.category)}" data-search="${escAttr(normSearch([g.term, g.definition, g.example, g.category].join(' ')))}">
-      ${canEditContent() ? `<button class="gloss-edit-btn admin-only" onclick="openGlossModal('${g.id}')" aria-label="Редактировать">✎</button>` : ''}
+    <div class="gloss-card" data-id="${escAttr(g.id)}" data-cat="${escHtml(g.category)}" data-search="${escAttr(normSearch([g.term, g.definition, g.example, g.category].join(' ')))}">
+      ${canEditContent() ? `<button class="gloss-edit-btn admin-only" onclick="openGlossModal(this.closest('.gloss-card').dataset.id)" aria-label="Редактировать">✎</button>` : ''}
       <div class="gloss-cat">${escHtml(g.category)}</div>
       <div class="gloss-term">${escHtml(g.term)}</div>
       <div class="gloss-def">${escHtml(g.definition)}</div>
@@ -8399,7 +8437,7 @@ function renderGlossaryFilters() {
   if (glossaryCatFilter !== 'all' && !cats.includes(glossaryCatFilter)) glossaryCatFilter = 'all';
   bar.innerHTML =
     `<button class="filter-btn ${glossaryCatFilter==='all'?'active':''}" onclick="setGlossFilter('all')">Все</button>` +
-    cats.map(c => `<button class="filter-btn ${glossaryCatFilter===c?'active':''}" onclick="setGlossFilter(decodeURIComponent('${encodeURIComponent(c)}'))">${escHtml(c)}</button>`).join('') +
+    cats.map(c => `<button class="filter-btn ${glossaryCatFilter===c?'active':''}" onclick="setGlossFilter(${jsArg(c)})">${escHtml(c)}</button>`).join('') +
     (canEditContent() ? `<button class="btn admin-only" style="margin-left:auto" onclick="openCatManager('gloss')">⚙ Категории</button>` : '');
 }
 
@@ -8459,8 +8497,8 @@ function renderCatManagerModal(type, loc = null) {
           <input class="cat-rename-input" value="${escAttr(displayLabel)}" placeholder="Название" aria-label="Название категории">
           <span class="cat-mgr-count">${count}</span>
           ${type === 'card' && count === 0 ? '<span class="form-hint" style="margin:0">пустая — видна только тебе</span>' : ''}
-          <button class="btn" onclick="handleCatRename('${type}','${enc}',this${locArg})">Переименовать</button>
-          ${isAdmin ? `<button class="btn danger" onclick="handleCatDelete('${type}','${enc}',this${locArg})">Удалить</button>` : ''}
+          <button class="btn" onclick="handleCatRename('${type}',${jsArg(enc)},this${locArg})">Переименовать</button>
+          ${isAdmin ? `<button class="btn danger" onclick="handleCatDelete('${type}',${jsArg(enc)},this${locArg})">Удалить</button>` : ''}
         </div>`;
       }).join('');
 
@@ -8635,7 +8673,7 @@ function handleCatDelete(type, catEnc, btn, loc = null) {
   const moveBlock = other.length
     ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
          <select class="cat-move-sel">${other.map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join('')}</select>
-         <button class="btn" onclick="handleCatMove('${type}','${catEnc}',this${locArg})">Перенести сюда</button>
+         <button class="btn" onclick="handleCatMove('${type}',${jsArg(catEnc)},this${locArg})">Перенести сюда</button>
        </div>`
     : '';
 
@@ -8643,7 +8681,7 @@ function handleCatDelete(type, catEnc, btn, loc = null) {
     <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px">Удалить «${escHtml(name)}» (${count} записей)?</p>
     ${moveBlock}
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn danger" onclick="handleCatDeleteAll('${type}','${catEnc}',this${locArg})">Удалить все записи (${count})</button>
+      <button class="btn danger" onclick="handleCatDeleteAll('${type}',${jsArg(catEnc)},this${locArg})">Удалить все записи (${count})</button>
       <button class="btn" onclick="this.closest('.cat-mgr-confirm').remove()">Отмена</button>
     </div>
   </div>`;
@@ -8711,6 +8749,10 @@ async function handleCatDeleteAll(type, catEnc, btn, loc = null) {
 
 // escape for HTML attribute values (uses escHtml which is defined below)
 function escAttr(s){return escHtml(s);}
+// Значение как строковый аргумент JS внутри onclick="…". escAttr тут не спасает: браузер
+// раскодирует &#39; обратно в ' ещё до запуска JS, и кавычка из данных закрывает строку.
+// JSON.stringify даёт литерал в двойных кавычках с экранированными \ и ", escAttr прячет его от HTML.
+function jsArg(s){return escAttr(JSON.stringify(String(s==null?'':s)));}
 
 // ════════════════════════════════════════════════
 // ADMIN — CARD EDITOR
@@ -8759,7 +8801,7 @@ function buildGlossForm(g) {
       </select>
     </div>
     <div class="ff" style="margin-top:12px"><label>Или новая категория</label>
-      <input id="g-cat-new" placeholder="Оставить пусто если выбрано выше">
+      <input id="g-cat-new" placeholder="Оставить пустым, если выбрано выше">
     </div>
   </div>
   <div><div class="fsec">Определение</div>
@@ -9062,6 +9104,11 @@ function myScriptAck(section) {
 
 async function toggleScriptAck(section) {
   if (!USER_PROFILE) { showToast('Войди в профиль, чтобы отметить ознакомление'); navigateTo('profile'); return; }
+  if (_ackBusy.has(section)) return;   // второй тап, пока первый запрос идёт
+  _ackBusy.add(section);
+  try { await toggleScriptAckNow(section); } finally { _ackBusy.delete(section); }
+}
+async function toggleScriptAckNow(section) {
   const existing = myScriptAck(section);
   if (existing) {
     const { error } = await sb.from('script_ack').delete()
@@ -9071,7 +9118,8 @@ async function toggleScriptAck(section) {
     showToast('Отметка снята');
   } else {
     const { error } = await sb.from('script_ack').insert({ user_id: USER_PROFILE.id, section });
-    if (error) {
+    // 23505 — такая отметка в базе уже есть (дошёл прошлый тап): это успех, а не «раздел не настроен»
+    if (error && error.code !== '23505') {
       // Таблицы нет — миграция не запущена. Сотруднику это не починить, говорим прямо.
       const msg = (error.message || '').toLowerCase();
       if (error.code === 'PGRST205' || error.code === '42P01' || msg.includes('script_ack')) {
@@ -9161,7 +9209,7 @@ function renderTreeBlock(tree, role) {
 
   // Дерева нет
   if (!tree || !tree.nodes || !tree.start) {
-    const body = `<div class="tree-box"><div class="tree-empty">Дерево ещё не создано.${canEditContent() ? ' Нажми «Создать дерево» ниже.' : ''}</div>${canEditContent() ? `<div class="tree-admin-bar"><button class="btn" onclick="createEmptyTree('${escAttr(role)}')">+ Создать дерево</button></div>` : ''}</div>`;
+    const body = `<div class="tree-box"><div class="tree-empty">Дерево ещё не создано.${canEditContent() ? ' Нажми «Создать дерево» ниже.' : ''}</div>${canEditContent() ? `<div class="tree-admin-bar"><button class="btn" onclick="createEmptyTree(${jsArg(role)})">+ Создать дерево</button></div>` : ''}</div>`;
     return `<div class="scripts-block"><div class="scripts-block-title">${title}</div><div class="scripts-block-subtitle">${sub}</div>${body}</div>`;
   }
 
@@ -9242,9 +9290,9 @@ function renderTreeAdminBar(tree, activeNodeId) {
   const canEdit = activeNodeId && tree.nodes[activeNodeId];
   const canDelete = canEdit && activeNodeId !== 'root';
   return `<div class="tree-admin-bar">
-    ${canEdit ? `<button class="btn" onclick="openTreeNodeModal('${escAttr(treeId)}','${escAttr(activeNodeId)}')">✎ Редактировать текущий узел</button>` : ''}
-    <button class="btn" onclick="openTreeNodeModal('${escAttr(treeId)}','')">+ Новый узел</button>
-    ${canDelete ? `<button class="btn danger" onclick="deleteTreeNode('${escAttr(treeId)}','${escAttr(activeNodeId)}')">Удалить этот узел</button>` : ''}
+    ${canEdit ? `<button class="btn" onclick="openTreeNodeModal(${jsArg(treeId)},${jsArg(activeNodeId)})">✎ Редактировать текущий узел</button>` : ''}
+    <button class="btn" onclick="openTreeNodeModal(${jsArg(treeId)},'')">+ Новый узел</button>
+    ${canDelete ? `<button class="btn danger" onclick="deleteTreeNode(${jsArg(treeId)},${jsArg(activeNodeId)})">Удалить этот узел</button>` : ''}
   </div>`;
 }
 
@@ -9320,7 +9368,7 @@ function renderScriptsByStage(scripts, role) {
 
   // Sticky якорная навигация по этапам
   const navItems = orderedStages.map((st, i) =>
-    `<button class="scripts-stage-nav-btn" data-stage="${escAttr(st.key)}" onclick="scrollToStage('stage-${escAttr(st.key)}')">${String(i+1).padStart(2,'0')} ${escHtml(st.label)}</button>`
+    `<button class="scripts-stage-nav-btn" data-stage="${escAttr(st.key)}" onclick="scrollToStage(${jsArg('stage-' + st.key)})">${String(i+1).padStart(2,'0')} ${escHtml(st.label)}</button>`
   ).join('');
   const stageNav = `<div class="scripts-stage-nav" id="scriptsStageNav">${navItems}</div>`;
 
@@ -9335,7 +9383,7 @@ function renderScriptsByStage(scripts, role) {
         ${banner}
         <div class="scripts-grid">
           ${list.map(s => scriptCardHTML(s)).join('')}
-          ${canEditContent() ? `<div class="add-tile admin-only" onclick="openScriptModal(null,'${escAttr(st.key)}')"><div class="plus">+</div><p>Добавить скрипт</p></div>` : ''}
+          ${canEditContent() ? `<div class="add-tile admin-only" onclick="openScriptModal(null,${jsArg(st.key)})"><div class="plus">+</div><p>Добавить скрипт</p></div>` : ''}
         </div>
       </div>
     </div>`;
@@ -9360,7 +9408,7 @@ function scriptCardHTML(s) {
     ${s.avoid ? `<div class="script-section-label neg">Чего НЕ делать</div><div class="script-avoid">${escHtml(s.avoid).replace(/\n/g,'<br>')}</div>` : ''}
   ` : '';
   return `<div class="script-card" id="scd-${escAttr(s.id)}">
-    ${canEditContent() ? `<button class="script-edit-btn admin-only" onclick="openScriptModal('${escAttr(s.id)}');event.stopPropagation()" aria-label="Редактировать">✎</button>` : ''}
+    ${canEditContent() ? `<button class="script-edit-btn admin-only" onclick="openScriptModal(${jsArg(s.id)});event.stopPropagation()" aria-label="Редактировать">✎</button>` : ''}
     <div class="script-front">
       <div class="script-stage-badge">${escHtml((SCRIPT_STAGES[s.role]||[]).find(st=>st.key===s.stage)?.label || s.stage || '—')}</div>
       <div class="script-title">${escHtml(s.title || '')}</div>
@@ -9368,7 +9416,7 @@ function scriptCardHTML(s) {
       <div class="script-section-label" style="margin-top:14px;margin-bottom:8px">Что сказать</div>
       <div class="script-text-quote">${escHtml(s.script || '').replace(/\n/g,'<br>')}</div>
     </div>
-    ${hasDetails ? `<button type="button" class="script-accordion-toggle" aria-expanded="false" onclick="toggleScriptAccordion('${escAttr(s.id)}', this)">
+    ${hasDetails ? `<button type="button" class="script-accordion-toggle" aria-expanded="false" onclick="toggleScriptAccordion(${jsArg(s.id)}, this)">
       <span>Подробнее</span>
       <span class="script-accordion-arrow">▼</span>
     </button>
@@ -9398,7 +9446,7 @@ function renderRulesBlock(rules) {
       <div class="tools-section-title">${escHtml(cat)}</div>
       <div class="rules-grid">
         ${byCat[cat].map(r => ruleCardHTML(r)).join('')}
-        ${canEditContent() ? `<div class="add-tile admin-only" onclick="openRuleModal(null,'${escAttr(cat)}')"><div class="plus">+</div><p>Добавить правило</p></div>` : ''}
+        ${canEditContent() ? `<div class="add-tile admin-only" onclick="openRuleModal(null,${jsArg(cat)})"><div class="plus">+</div><p>Добавить правило</p></div>` : ''}
       </div>
     </div>
   `).join('');
@@ -9410,7 +9458,7 @@ function renderRulesBlock(rules) {
 
 function ruleCardHTML(r) {
   return `<div class="rule-card">
-    ${canEditContent() ? `<button class="rule-edit-btn admin-only" onclick="openRuleModal('${escAttr(r.id)}')" aria-label="Редактировать">✎</button>` : ''}
+    ${canEditContent() ? `<button class="rule-edit-btn admin-only" onclick="openRuleModal(${jsArg(r.id)})" aria-label="Редактировать">✎</button>` : ''}
     <div class="rule-cat">${escHtml(r.category || 'Правило')}</div>
     <div class="rule-title">${escHtml(r.title || '')}</div>
     ${r.why ? `<div class="rule-why">${escHtml(r.why)}</div>` : ''}
@@ -9441,7 +9489,7 @@ function toggleChecklistItem(input) {
 function renderChecklistsBlock(checklists) {
   const inner = checklists.map(cl => `
     <div class="checklist-box">
-      ${canEditContent() ? `<button class="rule-edit-btn admin-only" onclick="openChecklistModal('${escAttr(cl.id)}')" aria-label="Редактировать">✎</button>` : ''}
+      ${canEditContent() ? `<button class="rule-edit-btn admin-only" onclick="openChecklistModal(${jsArg(cl.id)})" aria-label="Редактировать">✎</button>` : ''}
       <div class="checklist-title">${escHtml(cl.title || 'Чек-лист')}</div>
       ${(cl.items||[]).map((item, i) => checklistItemHTML(cl, item, i)).join('')}
     </div>
@@ -9564,7 +9612,7 @@ function buildRuleForm(r, defaultCat) {
       </select>
     </div>
     <div class="ff" style="margin-top:12px"><label>Или новая категория</label>
-      <input id="rl-cat-new" placeholder="Оставить пусто если выбрано выше">
+      <input id="rl-cat-new" placeholder="Оставить пустым, если выбрано выше">
     </div>
     <div class="ff" style="margin-top:12px"><label>Правило (одна строка)</label><input id="rl-title" value="${escHtml(v('title'))}" placeholder="Напр. Не забирать последнюю чашку"></div>
     <div class="ff" style="margin-top:12px"><label>Почему (причина)</label><textarea id="rl-why">${escHtml(v('why'))}</textarea></div>
@@ -9779,7 +9827,7 @@ function renderRegulations() {
     <div class="reg-doc">
       <div class="reg-doc-head">
         <div class="reg-doc-title">${escHtml(r.title || '')}</div>
-        ${canEditContent() && !usingBuiltin ? `<button class="reg-edit-btn admin-only" onclick="openRegulationModal('${escAttr(r.id)}')" aria-label="Редактировать">✎</button>` : ''}
+        ${canEditContent() && !usingBuiltin ? `<button class="reg-edit-btn admin-only" onclick="openRegulationModal(${jsArg(r.id)})" aria-label="Редактировать">✎</button>` : ''}
       </div>
       ${r.subtitle ? `<div class="reg-doc-subtitle">${escHtml(r.subtitle)}</div>` : ''}
       ${(r.sections || []).map(sec => `
@@ -10135,7 +10183,7 @@ const _dialogReturnFocus = {};
 let _modalDirty = false;
 function dialogBackground() {
   return [...document.body.children].filter(el =>
-    !DIALOG_IDS.includes(el.id) && !el.matches('#toast, .loading-bar, script'));
+    !DIALOG_IDS.includes(el.id) && !el.matches('#toast, .loading-bar, script, .sheet-overlay'));
 }
 function syncDialogState(ov) {
   const open = ov.classList.contains('active');
@@ -10180,7 +10228,8 @@ function buildForm(c) {
   // в описании инжектил произвольный HTML в форму (XSS на редакторе).
   const v  = (k, def='') => c ? (c[k]||def) : def;
   const ve = (k, def='') => escAttr(v(k, def));
-  const phrases = c?.phrases || ['','',''];
+  // Копия: дополнение до трёх полей не должно попадать в саму карточку (раньше «Отмена» оставляла пустые пункты)
+  const phrases = [...(c?.phrases || [])];
   while(phrases.length < 3) phrases.push('');
   const faqs = c?.faq || [{q:'',a:''}];
   const occasions = c?.occasions || [{emoji:'🎁',text:''}];
@@ -10388,7 +10437,7 @@ async function saveCard() {
   const loc  = document.getElementById('f-location').value;
   // Бар-редактор может писать только в локацию 'бар' (на случай, если кто-то полез в DOM).
   if (!isAdmin && isBarEditor && loc !== 'бар') {
-    showToast('Старший барист редактирует только локацию «бар»'); return;
+    showToast('Старший бариста редактирует только локацию «бар»'); return;
   }
   // Дополнительная страховка: запрещаем менять location существующей карточки, если у вас на неё нет прав в новой локации.
   if (editingId) {
@@ -10468,7 +10517,7 @@ async function checkPwd() {
   const email = document.getElementById('pwdEmail').value.trim();
   const password = document.getElementById('pwdInput').value;
   const errEl = document.getElementById('pwdError');
-  if (!email || !password) { errEl.textContent = 'Введите email и пароль'; return; }
+  if (!email || !password) { errEl.textContent = 'Введи логин и пароль'; return; }
   errEl.textContent = 'Проверка…';
   try {
     const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -10512,19 +10561,43 @@ async function checkPwd() {
   }
 }
 
-async function exitAdmin() {
-  await sb.auth.signOut();
+// Всё, что страница знает о вошедшем, — сбрасываем при выходе и при протухшей сессии.
+// На общем телефоне точки следующий человек не должен получить ни кнопок редактора
+// (isBranchAdmin раньше оставался true), ни выгруженных в память списков сотрудников,
+// логинов, UIN карточек 1С и выручки филиала, ни кэша теста с правильными ответами.
+function resetSessionState() {
   isAdmin = false;
   isBarEditor = false;
   isContentEditor = false;
+  isBranchAdmin = false;
   USER_PROFILE = null;
   USER_PROGRESS = [];
   LATEST_ATTEMPTS = {};
   BEST_PASSED = {};
   USER_SCRIPT_ACK = [];
-  document.body.classList.remove('is-admin');
-  document.body.classList.remove('is-bar-editor');
-  document.body.classList.remove('is-content-editor');
+  MY_SALES = null;
+  BRANCH_DATA = null;
+  BRANCH_PICK = null;
+  QR_CARDS = [];
+  ALL_PROFILES = [];
+  ALL_PROGRESS = [];
+  ALL_ATTEMPTS = [];
+  ALL_ACTIVITY = [];
+  ALL_SCRIPT_ACK = [];
+  ALL_AUTH_USERS = {};
+  currentDetailUserId = null;
+  try { localStorage.removeItem('yahya_quizzes_v1'); } catch(e) {}
+  ['is-admin', 'is-branch-admin', 'is-bar-editor', 'is-content-editor'].forEach(c => document.body.classList.remove(c));
+}
+
+async function exitAdmin() {
+  // Без сети глобальный signOut возвращает ошибку и оставляет сессию в localStorage —
+  // тогда выходим хотя бы локально (scope 'local' в SDK 2.121 стирает сессию до запроса)
+  try {
+    const { error } = await sb.auth.signOut();
+    if (error) await sb.auth.signOut({ scope: 'local' });
+  } catch(e) { console.warn('signOut failed', e); try { await sb.auth.signOut({ scope: 'local' }); } catch(e2) {} }
+  resetSessionState();
   currentTechView = 'modules';
   rerenderAll();
   showToast('Вышли');
@@ -10601,9 +10674,11 @@ function checkRecoveryURL() {
   const errPart = hash.includes('error=') ? hash.slice(1) : (search.includes('error=') ? search.slice(1) : '');
   if (errPart) {
     const params = new URLSearchParams(errPart);
-    const desc = params.get('error_description') || params.get('error') || 'неизвестная ошибка';
+    // Текст из адреса не показываем: ссылку может собрать кто угодно и вписать туда своё «сообщение».
+    const code = params.get('error_code') || params.get('error') || '';
+    const reason = code === 'otp_expired' ? 'ссылка устарела' : 'ссылка недействительна';
     try { history.replaceState(null, '', location.pathname); } catch(e) {}
-    setTimeout(() => alert('Ошибка восстановления пароля:\n\n' + decodeURIComponent(desc).replace(/\+/g, ' ') + '\n\nЗапроси новое письмо в Supabase Dashboard.'), 200);
+    setTimeout(() => alert('Ошибка восстановления пароля: ' + reason + '.\n\nЗапроси новое письмо в Supabase Dashboard.'), 200);
     return;
   }
 
@@ -10658,6 +10733,7 @@ async function init() {
       renderCards(); renderGlossary(); renderTools(); renderScripts(); renderRegulations();
       if (typeof renderTechniques === 'function') renderTechniques();
       if (typeof renderProfile === 'function') renderProfile();
+      if (typeof renderPos === 'function') renderPos();
       // Подмаршруты обучения (тема, дашборд) требуют профиля — применяем повторно после входа
       if (initialHash.startsWith('#techniques/')) applyRoute(initialHash);
       sb.auth.refreshSession().catch(e => console.warn('refresh on init failed', e));
@@ -10678,18 +10754,8 @@ async function init() {
       return;
     }
     if (event === 'SIGNED_OUT' || (event === 'TOKEN_REFRESHED' && !session)) {
-      if (isAdmin || isBarEditor || isContentEditor || USER_PROFILE) {
-        isAdmin = false;
-        isBarEditor = false;
-        isContentEditor = false;
-        USER_PROFILE = null;
-        USER_PROGRESS = [];
-        LATEST_ATTEMPTS = {};
-        BEST_PASSED = {};
-        USER_SCRIPT_ACK = [];
-        document.body.classList.remove('is-admin');
-        document.body.classList.remove('is-bar-editor');
-        document.body.classList.remove('is-content-editor');
+      if (isAdmin || isBarEditor || isContentEditor || isBranchAdmin || USER_PROFILE) {
+        resetSessionState();
         rerenderAll();
       }
     }
