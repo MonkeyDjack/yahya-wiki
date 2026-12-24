@@ -152,7 +152,7 @@ function BottomNav({ tab, onTab }) {
             color: on ? "var(--gold)" : "var(--cream-mute)",
           }}>
             <Icon name={it.icon} size={22} strokeWidth={on ? 2.4 : 2} />
-            <span style={{ fontSize: 10.5, fontWeight: on ? 700 : 500, letterSpacing: ".04em" }}>{it.label}</span>
+            <span style={{ fontSize: 12, fontWeight: on ? 700 : 500, letterSpacing: ".02em" }}>{it.label}</span>
           </button>
         );
       })}

@@ -1,4 +1,4 @@
-// СОБРАНО build.sh из *.jsx (2026-12-24). Не править руками — правьте .jsx и пересоберите.
+// СОБРАНО build.sh из *.jsx (2026-12-25). Не править руками — правьте .jsx и пересоберите.
 // ---- ui.jsx ----
 const WH_missingIcons = {};
 function Icon({ name, size = 20, color, strokeWidth = 2, style }) {
@@ -169,7 +169,7 @@ function BottomNav({ tab, onTab }) {
       gap: 4,
       padding: "6px 0",
       color: on ? "var(--gold)" : "var(--cream-mute)"
-    } }, /* @__PURE__ */ React.createElement(Icon, { name: it.icon, size: 22, strokeWidth: on ? 2.4 : 2 }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 10.5, fontWeight: on ? 700 : 500, letterSpacing: ".04em" } }, it.label));
+    } }, /* @__PURE__ */ React.createElement(Icon, { name: it.icon, size: 22, strokeWidth: on ? 2.4 : 2 }), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, fontWeight: on ? 700 : 500, letterSpacing: ".02em" } }, it.label));
   }));
 }
 function useIsDesktop(bp) {
