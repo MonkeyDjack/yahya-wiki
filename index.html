@@ -1353,7 +1353,7 @@ function getBuiltinCards() {
   if (BUILTIN_CARDS) return Promise.resolve(BUILTIN_CARDS);
   if (!_builtinCardsPromise) {
     // меняй ?v при каждой перевыгрузке builtin.json
-    _builtinCardsPromise = fetch('builtin.json?v=20261225a', { cache: 'force-cache' })
+    _builtinCardsPromise = fetch('builtin.json?v=20261225b', { cache: 'force-cache' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(list => (BUILTIN_CARDS = Array.isArray(list) ? list : []))
       .catch(e => { console.warn('builtin.json не загрузился', e); _builtinCardsPromise = null; return []; });
@@ -1373,7 +1373,7 @@ function getBuiltinContent() {
   if (BUILTIN_CONTENT) return Promise.resolve(BUILTIN_CONTENT);
   if (!_builtinContentPromise) {
     // меняй ?v при каждой перевыгрузке builtin_content.json
-    _builtinContentPromise = fetch('builtin_content.json?v=202612250045', { cache: 'force-cache' })
+    _builtinContentPromise = fetch('builtin_content.json?v=202612250109', { cache: 'force-cache' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(d => {
         const arr = k => (d && Array.isArray(d[k])) ? d[k] : [];
