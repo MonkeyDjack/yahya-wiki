@@ -4513,6 +4513,10 @@ window.addEventListener('online', () => {
 
 async function loadFromSupabase() {
   const bar = document.getElementById('loadingBar');
+  // Кто был вошедшим, когда ушёл запрос. Если вход случился, пока ответ шёл, пустой
+  // «анонимный» ответ (RLS прячет quizzes) нельзя считать пустой таблицей: иначе встроенный
+  // тест подменит настоящий, а у админа ещё и перезапишет его в базе (seed*Only).
+  const authed = !!USER_PROFILE, wasAdmin = isAdmin;
   try {
     bar.classList.add('active');
     const safeQuery = p => p.then(r => r, e => ({data:null, error:{message:String(e?.message||e)}}));
@@ -4539,7 +4543,7 @@ async function loadFromSupabase() {
     const quizRows = quizTableOk ? (quizRes.data||[]) : [];
 
     if (c.length === 0 && g.length === 0 && t.length === 0 && s.length === 0) {
-      if (isAdmin) {
+      if (wasAdmin && isAdmin) {
         showToast('База пустая — загружаю начальные данные…');
         await seedFromBuiltin();
         return;
@@ -4554,7 +4558,7 @@ async function loadFromSupabase() {
       TOOLS_DATA = t.length ? t : TOOLS_DATA;
       if (scriptsTableOk) {
         SCRIPTS_DATA = s.length ? s : JSON.parse(JSON.stringify(BUILTIN_SCRIPTS));
-        if (s.length === 0 && isAdmin) {
+        if (s.length === 0 && wasAdmin && isAdmin) {
           showToast('Заливаю скрипты в базу…');
           await seedScriptsOnly();
         }
@@ -4566,7 +4570,7 @@ async function loadFromSupabase() {
     // ── Учебные модули (techniques + quizzes) ──
     if (techTableOk) {
       TECHNIQUES_DATA = techRows.length ? techRows : JSON.parse(JSON.stringify(BUILTIN_TECHNIQUES));
-      if (techRows.length === 0 && isAdmin) {
+      if (techRows.length === 0 && wasAdmin && isAdmin) {
         showToast('Заливаю учебные темы в базу…');
         await seedTechniquesOnly();
       }
@@ -4576,10 +4580,10 @@ async function loadFromSupabase() {
     if (quizTableOk) {
       if (quizRows.length) {
         QUIZZES_DATA = quizRows;
-      } else if (USER_PROFILE) {
+      } else if (authed && USER_PROFILE) {
         // Авторизованы и таблица реально пустая → builtin (+ сид для админа)
         QUIZZES_DATA = JSON.parse(JSON.stringify(BUILTIN_QUIZZES));
-        if (isAdmin) await seedQuizzesOnly();
+        if (wasAdmin && isAdmin) await seedQuizzesOnly();
       } else if (!QUIZZES_DATA.length) {
         // Без входа RLS прячет quizzes — пустой ответ НЕ значит «таблица пустая».
         // Кэш не трогаем, builtin — только если совсем ничего нет.
@@ -4594,7 +4598,7 @@ async function loadFromSupabase() {
     saveTechniquesLS();
     // builtin, подставленный из-за RLS без входа, в кэш не пишем — иначе он
     // «прилипает» и после логина сотрудник сдаёт старую встроенную версию теста
-    if (quizTableOk && (quizRows.length || USER_PROFILE)) saveQuizzesLS();
+    if (quizTableOk && (quizRows.length || (authed && USER_PROFILE))) saveQuizzesLS();
 
     cardsLoading = false;
     renderCards(); renderGlossary(); renderTools(); renderScripts(); renderRegulations();

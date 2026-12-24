@@ -355,3 +355,6 @@ button{font-family:inherit;}
 @media(max-width:420px){.tech-userbar{flex-wrap:wrap;}}
 /* окно входа открыто — страница под ним не прокручивается */
 body:has(#pwdOverlay.active){overflow:hidden;}
+/* учебные темы: золото на фоне страницы — светлым токеном (контраст 4.5:1+) */
+.tech-topic-view .num-big,.tech-section h3,.tech-example-label{color:var(--text-on-page-accent);}
+.scripts-trainer-badge{color:var(--text-heading);}
